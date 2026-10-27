@@ -15,7 +15,7 @@ Try it in Playground: [open the bad build](https://playground.wordpress.net/?blu
 |---|---|---|---|
 | 1 | No WooCommerce dependency header | TBD | `shoutbox-for-woo.php` header |
 | 2 | HPOS not declared | TBD | `shoutbox-for-woo.php` |
-| 3 | Top-level admin menu | TBD | |
+| 3 | Top-level admin menu | TBD | `includes/admin.php` |
 | 4 | Settings outside WooCommerce > Settings | TBD | |
 | 5 | Activation redirect and a nag that won't dismiss | TBD | |
 | 6 | Its own licensing screen and upsells | TBD | |
