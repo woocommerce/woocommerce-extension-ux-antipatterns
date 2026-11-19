@@ -68,6 +68,7 @@ function shoutbox_render_settings_page() {
 			submit_button();
 			?>
 		</form>
+		<?php do_action( 'shoutbox_after_settings_form' ); ?>
 	</div>
 	<?php
 }
