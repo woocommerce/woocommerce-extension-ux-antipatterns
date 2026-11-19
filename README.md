@@ -5,7 +5,7 @@ A WooCommerce extension that is bad on purpose. It plants the UX problems the Wo
 - `v1.0.0-bad`: every blocker below is planted
 - `v1.0.0-fixed`: the same plugin, one fix commit per blocker, each tied to the guideline it answers
 
-Try it in Playground: [open the bad build](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/GITHUB_USER/shoutbox-for-woo/main/blueprint.json)
+Try it in Playground: [open the bad build](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/woocommerce/woocommerce-extension-ux-antipatterns/main/blueprint.json)
 
 **Do not run this on a real store.** It refuses to activate unless `WP_ENVIRONMENT_TYPE` is `local` or `development`. It has UX problems only: no security holes, no unescaped output, no open endpoints. The licence check never makes a network request.
 

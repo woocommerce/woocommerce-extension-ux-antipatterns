@@ -27,7 +27,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "git:directory",
-				"url": "https://github.com/GITHUB_USER/shoutbox-for-woo",
+				"url": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns",
 				"ref": "v1.0.0-bad",
 				"refType": "tag"
 			},
