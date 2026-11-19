@@ -50,3 +50,4 @@ if ( ! shoutbox_is_safe_env() ) {
 // FeaturesUtil::declare_compatibility( 'custom_order_tables', ... ).
 
 require_once SHOUTBOX_DIR . 'includes/admin.php';
+require_once SHOUTBOX_DIR . 'includes/onboarding.php';
