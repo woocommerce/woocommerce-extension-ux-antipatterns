@@ -59,16 +59,29 @@ function shoutbox_render_settings_page() {
 		return;
 	}
 	?>
-	<div class="wrap">
-		<h1><?php esc_html_e( 'Shoutbox', 'shoutbox-for-woo' ); ?></h1>
-		<form action="options.php" method="post">
-			<?php
-			settings_fields( 'shoutbox' );
-			do_settings_sections( 'shoutbox' );
-			submit_button();
-			?>
-		</form>
-		<?php do_action( 'shoutbox_after_settings_form' ); ?>
+	<?php // BLOCKER 7: a branded page with its own header, tagline, badge and styles (see includes/branding.php). ?>
+	<div class="wrap sb-admin">
+		<div class="sb-heading">
+			<div>
+				<h1><?php esc_html_e( 'Shoutbox', 'shoutbox-for-woo' ); ?> <span class="sb-edition"><?php esc_html_e( 'Core', 'shoutbox-for-woo' ); ?></span></h1>
+				<p><?php esc_html_e( 'A little announcement. Right where it matters.', 'shoutbox-for-woo' ); ?></p>
+			</div>
+			<a class="button" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View store', 'shoutbox-for-woo' ); ?></a>
+		</div>
+		<hr class="wp-header-end">
+		<div class="sb-panel">
+			<h2><?php esc_html_e( 'What would you like to say?', 'shoutbox-for-woo' ); ?></h2>
+			<form action="options.php" method="post">
+				<?php
+				settings_fields( 'shoutbox' );
+				do_settings_sections( 'shoutbox' );
+				submit_button();
+				?>
+			</form>
+		</div>
+		<div class="sb-panel">
+			<?php do_action( 'shoutbox_after_settings_form' ); ?>
+		</div>
 	</div>
 	<?php
 }

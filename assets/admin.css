@@ -1,0 +1,13 @@
+/*
+ * BLOCKER 7: branded admin styles.
+ */
+.sb-admin { --sb-accent: #674399; --sb-border: #dcdcde; max-width: 1100px; margin-top: 28px; }
+.sb-admin ::selection { background: #e8def5; color: #242437; }
+.sb-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 0 24px; }
+.sb-heading h1 { display: flex; align-items: center; gap: 10px; padding: 0; font-weight: 600; }
+.sb-heading p { margin: 8px 0 0; color: #646970; font-size: 14px; }
+.sb-edition { color: var(--sb-accent); background: #eae3f2; border-radius: 4px; padding: 3px 7px; font-size: 11px; font-weight: 600; line-height: 1.4; }
+.sb-panel { background: #fff; border: 1px solid var(--sb-border); border-top: 3px solid var(--sb-accent); padding: 26px 30px 32px; margin-top: 28px; }
+.sb-panel h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+.sb-admin .button-primary { background: var(--sb-accent); border-color: var(--sb-accent); }
+.sb-admin .button-primary:hover { background: #553480; border-color: #553480; }
