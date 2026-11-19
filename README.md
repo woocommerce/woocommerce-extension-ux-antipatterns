@@ -11,16 +11,18 @@ Try it in Playground: [open the bad build](https://playground.wordpress.net/?blu
 
 ## What is wrong with it
 
-| # | Blocker | Guideline it breaks | Where |
-|---|---|---|---|
-| 1 | No WooCommerce dependency header | TBD | `shoutbox-for-woo.php` header |
-| 2 | HPOS not declared | TBD | `shoutbox-for-woo.php` |
-| 3 | Top-level admin menu | TBD | `includes/admin.php` |
-| 4 | Settings outside WooCommerce > Settings | TBD | `includes/admin.php` |
-| 5 | Activation redirect and a nag that won't dismiss | TBD | |
-| 6 | Its own licensing screen and upsells | TBD | |
-| 7 | Branded custom UI | TBD | |
-| 8 | Broken on the block checkout | TBD | |
+| # | Blocker | What the merchant sees | Where | Guideline it breaks |
+|---|---|---|---|---|
+| 1 | No WooCommerce dependency header | The plugin activates without WooCommerce, and WooCommerce's compatibility checks don't know it exists | `shoutbox-for-woo.php` header | TBD |
+| 2 | HPOS not declared | WooCommerce can't tell whether the plugin works with its order storage | `shoutbox-for-woo.php` | TBD |
+| 3 | Top-level admin menu | A "Shoutbox" menu right under Dashboard | `includes/admin.php` | TBD |
+| 4 | Settings outside WooCommerce > Settings | Settings live on the plugin's own page | `includes/admin.php` | TBD |
+| 5 | Activation redirect and a nag that won't dismiss | Activating sends you to a welcome page, and "Shoutbox is almost ready!" sits on every admin screen with no close button | `includes/onboarding.php` | TBD |
+| 6 | Its own licensing screen and upsells | A licence screen, a licence notice that won't close, a bold "Get Pro" link on Plugins, an "Upgrade to Shoutbox Pro" box | `includes/licensing.php` | TBD |
+| 7 | Branded custom UI | A purple-branded settings page with its own tagline and "Core" badge | `includes/branding.php`, `assets/admin.css`, `includes/admin.php` | TBD |
+| 8 | Broken on the block checkout | The banner shows everywhere except the Cart and Checkout blocks | `includes/banner.php` | TBD |
+
+Every planted blocker is marked `BLOCKER n` in the code.
 
 ## License
 
