@@ -1,0 +1,162 @@
+[
+	{
+		"n": 1,
+		"title": "No WooCommerce dependency header",
+		"sees": "The plugin activates on a site without WooCommerce. On the Plugins screen there is no \"Requires: WooCommerce\" line, and WooCommerce's compatibility checks don't know the plugin exists.",
+		"why": "WordPress and WooCommerce read the plugin header to decide what to check. With no \"Requires Plugins\" header, WordPress lets the plugin run without WooCommerce. With no \"WC tested up to\" header, WooCommerce can't warn the merchant when the plugin falls behind.",
+		"good": "Add \"Requires Plugins: woocommerce\", \"WC requires at least\" and \"WC tested up to\" to the header of the main plugin file.",
+		"code": "shoutbox-for-woo.php, the plugin header",
+		"show": {
+			"admin": "plugins.php"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce: declaring extension metadata (plugin header)",
+				"url": "https://developer.woocommerce.com/docs/extensions/getting-started-extensions/how-to-design-a-simple-extension/#declaring-extension-metadata"
+			},
+			{
+				"label": "WordPress: plugin header requirements",
+				"url": "https://developer.wordpress.org/plugins/plugin-basics/header-requirements/"
+			},
+			{
+				"label": "WooCommerce: Cart and Checkout blocks (which extensions Woo checks)",
+				"url": "https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/"
+			}
+		]
+	},
+	{
+		"n": 2,
+		"title": "HPOS not declared",
+		"sees": "Nothing, until something goes wrong. Shoutbox never says whether it works with WooCommerce's order storage (HPOS), so this screen lists it as neither compatible nor incompatible.",
+		"why": "HPOS is the default order storage for new stores. WooCommerce asks every extension to declare whether it supports HPOS, so merchants can switch safely. An extension that stays silent leaves the merchant guessing.",
+		"good": "Test with HPOS on, then call FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true ) on the before_woocommerce_init hook.",
+		"code": "shoutbox-for-woo.php, missing on purpose",
+		"show": {
+			"admin": "admin.php?page=wc-settings&tab=advanced&section=features"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce: compatibility and interoperability",
+				"url": "https://developer.woocommerce.com/docs/extensions/best-practices-extensions/compatibility/"
+			},
+			{
+				"label": "WooCommerce: HPOS recipe book",
+				"url": "https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/recipe-book/"
+			}
+		]
+	},
+	{
+		"n": 3,
+		"title": "Top-level admin menu",
+		"sees": "A \"Shoutbox\" menu right under Dashboard, above Posts, on every admin screen.",
+		"why": "Every extension that adds its own top-level menu makes the sidebar longer. A merchant with ten extensions gets ten extra menus and has to hunt for WooCommerce's own screens.",
+		"good": "Put the screen under the WooCommerce menu, or make it a tab in WooCommerce > Settings when it only holds settings.",
+		"code": "includes/admin.php",
+		"show": {
+			"admin": "index.php"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: navigation",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/navigation/"
+			}
+		]
+	},
+	{
+		"n": 4,
+		"title": "Settings outside WooCommerce > Settings",
+		"sees": "The one setting, the banner message, lives on the plugin's own page instead of in WooCommerce > Settings.",
+		"why": "Merchants look for store settings in WooCommerce > Settings. A separate settings page is one more place to remember, and it doesn't behave like the rest of WooCommerce.",
+		"good": "Add a tab or a section to WooCommerce > Settings with the WooCommerce Settings API.",
+		"code": "includes/admin.php",
+		"show": {
+			"admin": "admin.php?page=shoutbox"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: navigation",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/navigation/"
+			}
+		]
+	},
+	{
+		"n": 5,
+		"title": "Activation redirect and a notice that won't dismiss",
+		"sees": "Activating the plugin jumps to a welcome page instead of staying on Plugins. Then \"Shoutbox is almost ready!\" sits on every admin screen, with no close button, until setup is finished.",
+		"why": "The redirect pulls the merchant away from what they were doing, and gets in the way when they activate several plugins at once. A notice that can't be dismissed, on every screen, teaches merchants to ignore all notices, including the important ones.",
+		"good": "Stay on the Plugins screen and show one dismissible notice there with a link to the settings. Better still, need no setup at all.",
+		"code": "includes/onboarding.php",
+		"show": {
+			"admin": "admin.php?page=shoutbox-welcome"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: onboarding",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
+			}
+		]
+	},
+	{
+		"n": 6,
+		"title": "Its own licensing screen and upsells",
+		"sees": "A licence screen, a licence notice that won't close, a bold \"Get Pro\" link on the Plugins screen and an \"Upgrade to Shoutbox Pro\" box on the settings page.",
+		"why": "On the Woo Marketplace, Woo handles billing, licences and updates. A second licence key confuses merchants who already paid, and adverts inside wp-admin are the self promotion the guidelines rule out.",
+		"good": "Let the Marketplace handle licences and updates. Keep upgrade information on the product page, not inside the merchant's admin.",
+		"code": "includes/licensing.php",
+		"show": {
+			"admin": "plugins.php"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: best practices (no self promotion)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
+			},
+			{
+				"label": "Woo Marketplace: monetization expectations",
+				"url": "https://developer.woocommerce.com/docs/woo-marketplace/monetization-expectations/"
+			}
+		]
+	},
+	{
+		"n": 7,
+		"title": "Branded custom UI",
+		"sees": "A purple settings page with its own header, tagline, \"Core\" badge, panels and buttons.",
+		"why": "Merchants learn WordPress and WooCommerce once. A page that looks different has to be learned again, and custom styles often break accessibility, dark mode or later WordPress updates.",
+		"good": "Use the standard WordPress and WooCommerce parts: the default page header, form tables and buttons.",
+		"code": "includes/branding.php, assets/admin.css, includes/admin.php",
+		"show": {
+			"admin": "admin.php?page=shoutbox"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: best practices (don't alter the core interface)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
+			},
+			{
+				"label": "WooCommerce UX guidelines for extensions",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/"
+			},
+			{
+				"label": "Woo Marketplace team: custom UI far from WooCommerce patterns is a common rejection reason",
+				"url": "https://developer.woocommerce.com/2025/04/25/event-recap-lets-talk-about-the-woocommerce-marketplace/"
+			}
+		]
+	},
+	{
+		"n": 8,
+		"title": "Broken on the block cart and checkout",
+		"sees": "The banner shows on the home page and the shop, but it is missing on the Cart and Checkout pages, where a free-shipping message matters most.",
+		"why": "On the cart and checkout, Shoutbox prints the banner with classic hooks (woocommerce_before_cart and woocommerce_before_checkout_form). The Cart and Checkout blocks, the default since WooCommerce 8.3, never run those hooks. Shoutbox doesn't declare that it is incompatible either, so nothing warns the merchant.",
+		"good": "Use hooks or block integrations that work in the Cart and Checkout blocks, test with the blocks on, and declare cart_checkout_blocks compatibility honestly.",
+		"code": "includes/banner.php",
+		"show": {
+			"front": "cart"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce: Cart and Checkout blocks",
+				"url": "https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/"
+			}
+		]
+	}
+]

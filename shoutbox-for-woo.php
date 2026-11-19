@@ -54,3 +54,9 @@ require_once SHOUTBOX_DIR . 'includes/onboarding.php';
 require_once SHOUTBOX_DIR . 'includes/licensing.php';
 require_once SHOUTBOX_DIR . 'includes/branding.php';
 require_once SHOUTBOX_DIR . 'includes/banner.php';
+
+// Explain mode: badges and pop-ups that point out each blocker. Not one of the
+// mistakes; delete the explain/ folder to get the bare bad build.
+if ( file_exists( SHOUTBOX_DIR . 'explain/explain-mode.php' ) ) {
+	require_once SHOUTBOX_DIR . 'explain/explain-mode.php';
+}
