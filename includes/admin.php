@@ -8,9 +8,32 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// BLOCKER 10 (by absence): no Settings or Docs link on the Plugins row.
-// The only link the plugin adds there is "Get Pro" (blocker 6), so once setup
-// is done nothing on the Plugins screen leads back to the settings or to help.
+define( 'SHOUTBOX_DOCS_URL', 'https://github.com/woocommerce/woocommerce-extension-ux-antipatterns#readme' );
+
+// FIXED 10: a Settings link first among the row's actions, and a Docs link
+// beside the version, so the Plugins row leads to the settings and to help.
+add_filter(
+	'plugin_action_links_' . plugin_basename( SHOUTBOX_FILE ),
+	function ( $links ) {
+		array_unshift(
+			$links,
+			'<a href="' . esc_url( admin_url( 'admin.php?page=shoutbox' ) ) . '">' . esc_html__( 'Settings', 'shoutbox-for-woo' ) . '</a>'
+		);
+		return $links;
+	}
+);
+
+add_filter(
+	'plugin_row_meta',
+	function ( $meta, $file ) {
+		if ( plugin_basename( SHOUTBOX_FILE ) === $file ) {
+			$meta[] = '<a href="' . esc_url( SHOUTBOX_DOCS_URL ) . '">' . esc_html__( 'Docs', 'shoutbox-for-woo' ) . '</a>';
+		}
+		return $meta;
+	},
+	10,
+	2
+);
 
 // BLOCKER 3: a top-level admin menu, pinned right under Dashboard.
 add_action(
