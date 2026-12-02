@@ -2,7 +2,7 @@
 
 A WooCommerce extension that is bad on purpose. It plants the UX problems Woo Marketplace reviewers flag most often, so vendors and reviewers have one plugin to point at instead of explaining each rule from scratch.
 
-- `v1.1.0-bad`: every mistake below is planted: 8 blockers and 5 plugin UX problems
+- `v1.1.1-bad`: every mistake below is planted: 8 blockers and 5 plugin UX problems
 - `v1.0.0-bad`: the 8 blockers only
 - `v1.1.0-fixed` (coming next): the same plugin, one fix commit per mistake, each tied to the guideline it answers
 

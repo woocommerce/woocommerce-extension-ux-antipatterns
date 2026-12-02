@@ -55,8 +55,8 @@ function shoutbox_explain_enqueue( $context ) {
 		return;
 	}
 	$base = plugins_url( 'explain/', SHOUTBOX_FILE );
-	wp_enqueue_style( 'shoutbox-explain', $base . 'explain.css', array(), '1.1.0' );
-	wp_enqueue_script( 'shoutbox-explain', $base . 'explain.js', array(), '1.1.0', true );
+	wp_enqueue_style( 'shoutbox-explain', $base . 'explain.css', array(), '1.1.1' );
+	wp_enqueue_script( 'shoutbox-explain', $base . 'explain.js', array(), '1.1.1', true );
 
 	$data = array(
 		'mistakes' => shoutbox_explain_mistakes(),
