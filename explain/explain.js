@@ -151,6 +151,9 @@
 		// 12: the rating request on activation.
 		mark( 12, '.shoutbox-rating a.button', 'prepend', 'p' );
 
+		// 13: the guilt-trip decline link under the upgrade button.
+		mark( 13, '.shoutbox-guilt', 'after' );
+
 		// 7: the branded header.
 		mark( 7, '.sb-heading h1', 'append' );
 

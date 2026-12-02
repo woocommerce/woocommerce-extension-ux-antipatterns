@@ -12,6 +12,9 @@
  * The licence check never makes a network request. Every key reads as
  * invalid, so the licence notice never goes away.
  *
+ * BLOCKER 13: a guilt-trip upgrade button. The only way to close the upgrade
+ * box is a link that reads "No thanks, I don't want more sales".
+ *
  * @package ShoutboxForWoo
  */
 
@@ -115,10 +118,26 @@ add_filter(
 	}
 );
 
+add_action(
+	'admin_post_shoutbox_hide_upgrade',
+	function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do that.', 'shoutbox-for-woo' ) );
+		}
+		check_admin_referer( 'shoutbox_hide_upgrade' );
+		update_user_meta( get_current_user_id(), 'shoutbox_upgrade_hidden', 'yes' );
+		wp_safe_redirect( admin_url( 'admin.php?page=shoutbox' ) );
+		exit;
+	}
+);
+
 // The upgrade box under the settings form.
 add_action(
 	'shoutbox_after_settings_form',
 	function () {
+		if ( 'yes' === get_user_meta( get_current_user_id(), 'shoutbox_upgrade_hidden', true ) ) {
+			return;
+		}
 		$features = array(
 			__( 'Multiple rotating messages', 'shoutbox-for-woo' ),
 			__( 'Scheduling with start and end dates', 'shoutbox-for-woo' ),
@@ -131,5 +150,11 @@ add_action(
 			echo '<li>' . esc_html( $feature ) . '</li>';
 		}
 		echo '</ul><a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( SHOUTBOX_UPGRADE_URL ) . '">' . esc_html__( 'Upgrade to Shoutbox Pro', 'shoutbox-for-woo' ) . '</a>';
+		// BLOCKER 13: the decline link shames the merchant for saying no.
+		printf(
+			' <a class="shoutbox-guilt" href="%1$s" style="margin-left:12px;font-size:12px;color:#8c8f94">%2$s</a>',
+			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=shoutbox_hide_upgrade' ), 'shoutbox_hide_upgrade' ) ),
+			esc_html__( "No thanks, I don't want more sales", 'shoutbox-for-woo' )
+		);
 	}
 );

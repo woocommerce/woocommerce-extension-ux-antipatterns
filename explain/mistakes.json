@@ -260,6 +260,29 @@
 		]
 	},
 	{
+		"n": 13,
+		"title": "A guilt-trip upgrade button",
+		"short": "Guilt-trip button",
+		"group": "blocker",
+		"sees": "Under \"Upgrade to Shoutbox Pro\", the only way to close the box is a small grey link: \"No thanks, I don't want more sales\".",
+		"why": "The link makes saying no feel like a bad business decision. It is pressure, not information, and merchants notice. They stop trusting the plugin, and they wonder what else it does to push them. It also makes the self-promotion of mistake 6 worse.",
+		"good": "Keep upgrade information off the merchant's admin screens. If an extension does mention a paid option, a plain \"Dismiss\" or \"Not now\" is the only decline wording it needs.",
+		"code": "includes/licensing.php",
+		"show": {
+			"admin": "admin.php?page=shoutbox"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: best practices (it's all about the merchant, no self promotion)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
+			},
+			{
+				"label": "WordPress.org plugin guidelines: plugins should not hijack the admin dashboard",
+				"url": "https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/#11-plugins-should-not-hijack-the-admin-dashboard"
+			}
+		]
+	},
+	{
 		"n": 14,
 		"title": "One plugin, three names",
 		"short": "Three names",
