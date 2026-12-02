@@ -24,13 +24,16 @@ class Shoutbox_Settings_Page extends WC_Settings_Page {
 	 */
 	protected function get_settings_for_default_section() {
 		return array(
+			// FIXED 14: one name. The plugin, the settings tab and every page
+			// title say "Shoutbox"; the section and field names say what they
+			// set, in plain words.
 			array(
-				'title' => __( 'Promo Bar Settings', 'shoutbox-for-woo' ),
+				'title' => __( 'Banner', 'shoutbox-for-woo' ),
 				'type'  => 'title',
 				'id'    => 'shoutbox_main',
 			),
 			array(
-				'title'   => __( 'Shout message', 'shoutbox-for-woo' ),
+				'title'   => __( 'Message', 'shoutbox-for-woo' ),
 				'id'      => 'shoutbox_message',
 				'type'    => 'text',
 				'default' => __( 'Free shipping on orders over $50!', 'shoutbox-for-woo' ),

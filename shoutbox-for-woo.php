@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Shoutbox for Woo
+ * Plugin Name: Shoutbox
  * Plugin URI: https://github.com/woocommerce/woocommerce-extension-ux-antipatterns
  * Description: A deliberately bad WooCommerce extension. It breaks the Woo Marketplace UX guidelines on purpose so vendors and reviewers have a worked example to point at. Do not run it on a real store.
  * Version: 1.2.0-bad
@@ -44,7 +44,7 @@ register_activation_hook(
 	function () {
 		if ( ! shoutbox_is_safe_env() ) {
 			wp_die(
-				esc_html__( 'Shoutbox for Woo is a deliberately broken example and only activates on a local or development site (WP_ENVIRONMENT_TYPE).', 'shoutbox-for-woo' ),
+				esc_html__( 'Shoutbox is a deliberately broken example and only activates on a local or development site (WP_ENVIRONMENT_TYPE).', 'shoutbox-for-woo' ),
 				esc_html__( 'Plugin not activated', 'shoutbox-for-woo' ),
 				array( 'back_link' => true )
 			);
@@ -113,6 +113,6 @@ function shoutbox_missing_woocommerce_notice() {
 	}
 	printf(
 		'<div class="notice notice-error"><p>%s</p></div>',
-		esc_html__( 'Shoutbox for Woo needs WooCommerce. Activate WooCommerce to show the banner on your store.', 'shoutbox-for-woo' )
+		esc_html__( 'Shoutbox needs WooCommerce. Activate WooCommerce to show the banner on your store.', 'shoutbox-for-woo' )
 	);
 }
