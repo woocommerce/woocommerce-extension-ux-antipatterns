@@ -2,9 +2,10 @@
 
 A WooCommerce extension that is bad on purpose. It plants the UX problems Woo Marketplace reviewers flag most often, so vendors and reviewers have one plugin to point at instead of explaining each rule from scratch.
 
-- `v1.1.1-bad`: every mistake below is planted: 8 blockers and 5 plugin UX problems
+- `v1.2.0-bad`: every mistake below is planted: 13 blockers and 2 plugin UX problems
+- `v1.1.1-bad`: the earlier set of 13: 8 blockers and 5 plugin UX problems
 - `v1.0.0-bad`: the 8 blockers only
-- `v1.1.0-fixed` (coming next): the same plugin, one fix commit per mistake, each tied to the guideline it answers
+- `v1.2.0-fixed` (coming next): the same plugin, one fix commit per mistake, each tied to the guideline it answers
 
 Try it in Playground: [open the bad build](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/woocommerce/woocommerce-extension-ux-antipatterns/main/blueprint.json)
 
@@ -41,7 +42,7 @@ These don't stop a review on their own, but reviewers raise them often, because 
 
 ## Explain mode
 
-The plugin explains itself. Red numbered badges sit beside each blocker in wp-admin and on the shop front. Click one to see what the merchant sees, why it is a problem, what a good extension does instead, and a link to the guideline it breaks. "What's wrong? (8)" in the toolbar opens a list of all eight, with a "Show me" link to the screen where each one appears. Blockers that leave nothing on screen, such as the missing HPOS declaration, get a boxed note on the screen where you would expect to see them.
+The plugin explains itself. Red numbered badges sit beside each mistake in wp-admin and on the shop front. Click one to see what the merchant sees, why it is a problem, what a good extension does instead, and a link to the guideline it breaks. "What's wrong?" in the toolbar opens a list of them all, blockers first, with a "Show me" link to the screen where each one appears. Mistakes that leave nothing on screen, such as the missing HPOS declaration, get a boxed note on the screen where you would expect to see them.
 
 The words and links live in [`explain/mistakes.json`](explain/mistakes.json). Explain mode is a teaching layer, not one of the mistakes: delete the `explain/` folder, or define `SHOUTBOX_EXPLAIN` as `false`, and the plugin is the bare bad build.
 

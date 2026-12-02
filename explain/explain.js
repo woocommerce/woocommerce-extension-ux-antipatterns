@@ -1,6 +1,6 @@
 /**
  * Explain mode: badges beside each planted mistake, a pop-up for each one,
- * and a panel that lists all eight. Not part of the mistakes.
+ * and a panel that lists them all. Not part of the mistakes.
  *
  * Every string is set with textContent, and every link comes from
  * explain/mistakes.json, so nothing here writes raw HTML.

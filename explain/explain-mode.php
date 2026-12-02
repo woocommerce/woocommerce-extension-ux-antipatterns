@@ -3,8 +3,8 @@
  * Explain mode.
  *
  * Not one of the mistakes. This folder is the teaching layer: numbered badges
- * beside each planted blocker, a pop-up that explains it and links to the
- * guideline it breaks, and a panel listing all eight. The words and links live
+ * beside each planted mistake, a pop-up that explains it and links to the
+ * guideline it breaks, and a panel listing them all. The words and links live
  * in explain/mistakes.json.
  *
  * Remove this folder (or define SHOUTBOX_EXPLAIN as false) and the plugin is
@@ -20,7 +20,7 @@ if ( defined( 'SHOUTBOX_EXPLAIN' ) && ! SHOUTBOX_EXPLAIN ) {
 }
 
 /**
- * The eight mistakes, with each "Show me" link turned into a full URL.
+ * The planted mistakes, with each "Show me" link turned into a full URL.
  *
  * @return array
  */
@@ -55,8 +55,8 @@ function shoutbox_explain_enqueue( $context ) {
 		return;
 	}
 	$base = plugins_url( 'explain/', SHOUTBOX_FILE );
-	wp_enqueue_style( 'shoutbox-explain', $base . 'explain.css', array(), '1.1.1' );
-	wp_enqueue_script( 'shoutbox-explain', $base . 'explain.js', array(), '1.1.1', true );
+	wp_enqueue_style( 'shoutbox-explain', $base . 'explain.css', array(), '1.2.0' );
+	wp_enqueue_script( 'shoutbox-explain', $base . 'explain.js', array(), '1.2.0', true );
 
 	$data = array(
 		'mistakes' => shoutbox_explain_mistakes(),

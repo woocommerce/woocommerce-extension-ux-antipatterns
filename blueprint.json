@@ -28,7 +28,7 @@
 			"pluginData": {
 				"resource": "git:directory",
 				"url": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns",
-				"ref": "v1.1.1-bad",
+				"ref": "v1.2.0-bad",
 				"refType": "tag"
 			},
 			"options": {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Shoutbox for Woo
  * Description: A deliberately bad WooCommerce extension. It breaks the Woo Marketplace UX guidelines on purpose so vendors and reviewers have a worked example to point at. Do not run it on a real store.
- * Version: 1.1.1-bad
+ * Version: 1.2.0-bad
  * Author: David Rukahu
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
