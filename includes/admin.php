@@ -31,8 +31,9 @@ add_action(
 	}
 );
 
-// BLOCKER 4: settings live on the plugin's own page instead of a tab under
-// WooCommerce > Settings.
+// BLOCKER 4: settings live under the plugin's own top-level menu instead of
+// inside WooCommerce (a WooCommerce > Settings tab, or a page under the
+// WooCommerce menu).
 add_action(
 	'admin_init',
 	function () {
@@ -121,7 +122,7 @@ function shoutbox_render_settings_page() {
 		return;
 	}
 	?>
-	<?php // BLOCKER 7: a branded page with its own header, tagline, badge and styles (see includes/branding.php). ?>
+	<?php // BLOCKER 7: a custom settings page with its own header, tagline, badge and styles (see includes/branding.php). ?>
 	<div class="wrap sb-admin">
 		<div class="sb-heading">
 			<div>

@@ -70,18 +70,18 @@
 	},
 	{
 		"n": 4,
-		"title": "Settings outside WooCommerce > Settings",
-		"short": "Settings on own page",
-		"sees": "The one setting, the banner message, lives on the plugin's own page instead of in WooCommerce > Settings.",
-		"why": "Merchants look for store settings in WooCommerce > Settings. A separate settings page is one more place to remember, and it doesn't behave like the rest of WooCommerce.",
-		"good": "Add a tab or a section to WooCommerce > Settings with the WooCommerce Settings API.",
+		"title": "Settings outside the WooCommerce menu",
+		"short": "Settings outside WooCommerce",
+		"sees": "The settings live on a page under the plugin's own top-level \"Shoutbox\" menu, away from everything else in WooCommerce.",
+		"why": "Merchants look for store settings inside WooCommerce. A page under a separate menu is one more place to remember, and it splits the store's settings across the sidebar.",
+		"good": "Keep settings inside WooCommerce: a tab or section in WooCommerce > Settings, or a page of its own under the WooCommerce menu. Both are fine.",
 		"code": "includes/admin.php",
 		"show": {
 			"admin": "admin.php?page=shoutbox"
 		},
 		"rules": [
 			{
-				"label": "WooCommerce UX guidelines: navigation",
+				"label": "WooCommerce UX guidelines: navigation (settings live in the WooCommerce structure)",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/navigation/"
 			}
 		],
@@ -131,11 +131,11 @@
 	},
 	{
 		"n": 7,
-		"title": "Branded custom UI",
-		"short": "Custom branding",
-		"sees": "A purple settings page with its own header, tagline, \"Core\" badge, panels and buttons.",
-		"why": "Merchants learn WordPress and WooCommerce once. A page that looks different has to be learned again, and custom styles often break accessibility, dark mode or later WordPress updates.",
-		"good": "Use the standard WordPress and WooCommerce parts: the default page header, form tables and buttons.",
+		"title": "A custom settings UI",
+		"short": "Custom settings UI",
+		"sees": "A settings page built from scratch: its own header, tagline and \"Core\" badge, purple panels, its own buttons and its own layout. Nothing on it looks like the rest of WordPress or WooCommerce.",
+		"why": "Merchants learn WordPress and WooCommerce once. A screen that looks and behaves differently has to be learned again, and custom styles often break accessibility, the admin colour scheme or later WordPress updates. A plain-looking custom screen has the same problem as a colourful one.",
+		"good": "Build settings from the standard WordPress and WooCommerce parts: the default page header, form tables, fields and buttons.",
 		"code": "includes/branding.php, assets/admin.css, includes/admin.php",
 		"show": {
 			"admin": "admin.php?page=shoutbox"
@@ -237,8 +237,8 @@
 		"short": "No guidance",
 		"group": "ux",
 		"sees": "A \"Show on\" box with nothing else: no description, no example and no placeholder. It only works if you type page slugs separated by commas, such as \"home, shop, cart\".",
-		"why": "A merchant can't guess a format the screen never shows. They type \"Cart page\" or a full web address, the banner quietly disappears, and they don't know why. Reviewers flag settings and empty screens that leave merchants to work it out alone.",
-		"good": "Give every field a one-line description and an example, or better, use a control that can't be filled in wrong, such as a list of pages to tick. Show helpful empty states.",
+		"why": "Not every field needs help text, only one whose meaning or format isn't obvious. This one fails that test: a merchant can't guess a format the screen never shows. They type \"Cart page\" or a full web address, the banner quietly disappears, and they don't know why.",
+		"good": "Add a short description and an example to any field whose format or effect isn't obvious, or better, use a control that can't be filled in wrong, such as a list of pages to tick.",
 		"code": "includes/admin.php, used in includes/banner.php",
 		"show": {
 			"admin": "admin.php?page=shoutbox"

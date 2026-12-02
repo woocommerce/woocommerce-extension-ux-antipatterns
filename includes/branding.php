@@ -2,7 +2,7 @@
 /**
  * Branding.
  *
- * BLOCKER 7: a custom, branded admin UI instead of the native WordPress and
+ * BLOCKER 7: a custom settings UI instead of the native WordPress and
  * WooCommerce settings screens.
  *
  * The header, tagline, "Core" edition badge, purple accent and panel styles

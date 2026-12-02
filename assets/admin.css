@@ -1,5 +1,5 @@
 /*
- * BLOCKER 7: branded admin styles.
+ * BLOCKER 7: custom settings UI styles.
  */
 .sb-admin { --sb-accent: #674399; --sb-border: #dcdcde; max-width: 1100px; margin-top: 28px; }
 .sb-admin ::selection { background: #e8def5; color: #242437; }
