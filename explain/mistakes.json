@@ -249,5 +249,24 @@
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
 			}
 		]
+	},
+	{
+		"n": 13,
+		"title": "The vendor's link in what shoppers see",
+		"short": "Vendor link",
+		"group": "ux",
+		"sees": "Every banner on the store ends with \"Powered by Shoutbox\", linking shoppers away to the vendor's website. There is no setting to remove it.",
+		"why": "The merchant paid for the plugin, and the store front is theirs. A credit link advertises the vendor to the merchant's customers and sends them off the store. Reviewers also find vendor links hidden in default text, templates and sample content that merchants may never edit.",
+		"good": "Keep everything shoppers see neutral: no credits, no vendor links, and no vendor names in default text or templates.",
+		"code": "includes/banner.php",
+		"show": {
+			"front": "home"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: best practices (no self promotion)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
+			}
+		]
 	}
 ]

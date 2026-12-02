@@ -177,6 +177,7 @@
 			place( target, box, block ? 'before' : 'prepend' );
 			return;
 		}
+		mark( 13, '.shoutbox-credit', 'after' );
 		mark( 8, '.shoutbox-banner', 'append' );
 	}
 
