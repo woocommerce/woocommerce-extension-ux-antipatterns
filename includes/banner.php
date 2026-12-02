@@ -53,7 +53,17 @@ function shoutbox_print_banner() {
 	if ( ! shoutbox_show_here() ) {
 		return;
 	}
-	echo shoutbox_banner_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in shoutbox_banner_markup().
+	$markup = shoutbox_banner_markup();
+	if ( '' === $markup ) {
+		return;
+	}
+	echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in shoutbox_banner_markup().
+
+	// For fix 12: remember when shoppers first saw a banner, so the review
+	// request can wait until the plugin has done its job for a while.
+	if ( ! get_option( 'shoutbox_first_shown' ) ) {
+		add_option( 'shoutbox_first_shown', time(), '', false );
+	}
 }
 
 function shoutbox_is_cart_or_checkout() {
