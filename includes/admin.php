@@ -16,8 +16,11 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'admin_menu',
 	function () {
+		// PLUGIN UX 11: one plugin, three names. The Plugins screen says
+		// "Shoutbox for Woo", the menu says "Shoutbox", the browser tab says
+		// "SB Announcer" and the settings section says "Promo Bar".
 		add_menu_page(
-			__( 'Shoutbox', 'shoutbox-for-woo' ),
+			__( 'SB Announcer', 'shoutbox-for-woo' ),
 			__( 'Shoutbox', 'shoutbox-for-woo' ),
 			'manage_options',
 			'shoutbox',
@@ -42,7 +45,7 @@ add_action(
 				'default'           => __( 'Free shipping on orders over $50!', 'shoutbox-for-woo' ),
 			)
 		);
-		add_settings_section( 'shoutbox_main', __( 'Shoutbox Settings', 'shoutbox-for-woo' ), '__return_false', 'shoutbox' );
+		add_settings_section( 'shoutbox_main', __( 'Promo Bar Settings', 'shoutbox-for-woo' ), '__return_false', 'shoutbox' );
 		add_settings_field(
 			'shoutbox_message',
 			__( 'Shout message', 'shoutbox-for-woo' ),

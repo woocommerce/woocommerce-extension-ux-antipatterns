@@ -154,6 +154,9 @@
 		// 10: the Plugins row with no Settings or Docs link.
 		mark( 10, 'tr[data-plugin$="/shoutbox-for-woo.php"] .row-actions', 'append' );
 
+		// 11: the settings section with a third name.
+		mark( 11, '.sb-admin form[action="options.php"] h2', 'append' );
+
 		// 9: the setting that does nothing.
 		mark( 9, '.sb-admin input[name="shoutbox_dismissible"]', 'append', 'tr', 'th' );
 	}

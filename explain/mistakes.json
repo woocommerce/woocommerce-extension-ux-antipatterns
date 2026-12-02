@@ -216,5 +216,19 @@
 				"url": "https://developer.woocommerce.com/docs/extensions/best-practices-extensions/support-and-documentation/"
 			}
 		]
+	},
+	{
+		"n": 11,
+		"title": "One plugin, three names",
+		"short": "Three names",
+		"group": "ux",
+		"sees": "The Plugins screen says \"Shoutbox for Woo\", the menu says \"Shoutbox\", the browser tab says \"SB Announcer\" and the settings section says \"Promo Bar Settings\".",
+		"why": "Merchants find things by name. When the menu, the settings and the plugin list disagree, they aren't sure they're in the right place, and support has to work out which product they mean. Reviewers have asked vendors to fix this, and a recent review checklist proposed treating it as a blocker.",
+		"good": "Use one product name everywhere: the plugin header, the folder and text domain, the menu or settings tab, page titles and the WooCommerce.com product page. A short form is fine when it's plainly the same name.",
+		"code": "includes/admin.php",
+		"show": {
+			"admin": "admin.php?page=shoutbox"
+		},
+		"rules": []
 	}
 ]
