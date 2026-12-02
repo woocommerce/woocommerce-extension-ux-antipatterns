@@ -8,6 +8,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// PLUGIN UX 10 (by absence): no Settings or Docs link on the Plugins row.
+// The only link the plugin adds there is "Get Pro" (blocker 6), so once setup
+// is done nothing on the Plugins screen leads back to the settings or to help.
+
 // BLOCKER 3: a top-level admin menu, pinned right under Dashboard.
 add_action(
 	'admin_menu',

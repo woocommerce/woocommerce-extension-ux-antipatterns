@@ -151,6 +151,9 @@
 		// 7: the branded header.
 		mark( 7, '.sb-heading h1', 'append' );
 
+		// 10: the Plugins row with no Settings or Docs link.
+		mark( 10, 'tr[data-plugin$="/shoutbox-for-woo.php"] .row-actions', 'append' );
+
 		// 9: the setting that does nothing.
 		mark( 9, '.sb-admin input[name="shoutbox_dismissible"]', 'append', 'tr', 'th' );
 	}

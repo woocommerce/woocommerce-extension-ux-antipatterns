@@ -193,5 +193,28 @@
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/"
 			}
 		]
+	},
+	{
+		"n": 10,
+		"title": "No Settings or Docs link on the Plugins row",
+		"short": "No Settings link",
+		"group": "ux",
+		"sees": "On the Plugins screen the Shoutbox row offers Deactivate and \"Get Pro\", but no Settings link and no Docs link.",
+		"why": "The Plugins row is where merchants look first after activating, and where they come back to change something later. Without a Settings link they hunt through the menus, and without docs they open a support ticket. Reviewers often ask for exactly these two links.",
+		"good": "Add a Settings link that opens the plugin's tab in WooCommerce > Settings, and a Docs link to its WooCommerce.com documentation. Keep sales links off the row.",
+		"code": "includes/admin.php, missing on purpose",
+		"show": {
+			"admin": "plugins.php"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: onboarding (help users with next steps)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
+			},
+			{
+				"label": "WooCommerce: support and documentation",
+				"url": "https://developer.woocommerce.com/docs/extensions/best-practices-extensions/support-and-documentation/"
+			}
+		]
 	}
 ]
