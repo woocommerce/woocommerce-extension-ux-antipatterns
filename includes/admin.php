@@ -51,8 +51,38 @@ add_action(
 			'shoutbox',
 			'shoutbox_main'
 		);
+
+		// PLUGIN UX 9: a setting that does nothing. "Let shoppers close the
+		// banner" is saved, but includes/banner.php never reads it, so the
+		// banner has no close button whatever the merchant picks.
+		register_setting(
+			'shoutbox',
+			'shoutbox_dismissible',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'shoutbox_sanitize_yes_no',
+				'default'           => 'yes',
+			)
+		);
+		add_settings_field(
+			'shoutbox_dismissible',
+			__( 'Let shoppers close the banner', 'shoutbox-for-woo' ),
+			function () {
+				printf(
+					'<label><input type="checkbox" name="shoutbox_dismissible" value="yes" %1$s /> %2$s</label>',
+					checked( 'yes', get_option( 'shoutbox_dismissible', 'yes' ), false ),
+					esc_html__( 'Show a close button on the banner', 'shoutbox-for-woo' )
+				);
+			},
+			'shoutbox',
+			'shoutbox_main'
+		);
 	}
 );
+
+function shoutbox_sanitize_yes_no( $value ) {
+	return 'yes' === $value ? 'yes' : 'no';
+}
 
 function shoutbox_render_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {

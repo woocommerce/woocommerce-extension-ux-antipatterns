@@ -90,13 +90,16 @@
 		}
 	}
 
-	function mark( n, selector, where, closest ) {
+	// closest: outline that ancestor instead of the match. inside: put the
+	// badge in that descendant of the outlined element.
+	function mark( n, selector, where, closest, inside ) {
 		document.querySelectorAll( selector ).forEach( function ( found ) {
 			var target = closest ? found.closest( closest ) : found;
-			if ( target && ! target.querySelector( ':scope > .sbx-badge[data-sbx="' + n + '"]' ) ) {
+			var spot = target && inside ? target.querySelector( inside ) : target;
+			if ( spot && ! spot.querySelector( ':scope > .sbx-badge[data-sbx="' + n + '"]' ) ) {
 				var b = badge( n, byN[ n ].short );
 				b.sbxTarget = target;
-				place( target, b, where );
+				place( spot, b, where );
 			}
 		} );
 	}
@@ -147,6 +150,9 @@
 
 		// 7: the branded header.
 		mark( 7, '.sb-heading h1', 'append' );
+
+		// 9: the setting that does nothing.
+		mark( 9, '.sb-admin input[name="shoutbox_dismissible"]', 'append', 'tr', 'th' );
 	}
 
 	function markFront() {

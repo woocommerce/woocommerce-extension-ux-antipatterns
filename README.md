@@ -24,6 +24,14 @@ Try it in Playground: [open the bad build](https://playground.wordpress.net/?blu
 
 Every planted blocker is marked `BLOCKER n` in the code.
 
+## Plugin UX: reviewers flag these too
+
+Mistakes 9 to 13 don't stop a review on their own, but Marketplace reviewers raise them again and again, because they're what a merchant runs into inside the plugin's own screens. Each is marked `PLUGIN UX n` in the code.
+
+| # | Mistake | What the merchant sees | Where | Guideline |
+|---|---|---|---|---|
+| 9 | A setting that does nothing | "Let shoppers close the banner" saves, but the banner never gets a close button | `includes/admin.php`, `includes/banner.php` | [Testing: users must be able to perform every action](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/) |
+
 ## Explain mode
 
 The plugin explains itself. Red numbered badges sit beside each blocker in wp-admin and on the shop front. Click one to see what the merchant sees, why it is a problem, what a good extension does instead, and a link to the guideline it breaks. "What's wrong? (8)" in the toolbar opens a list of all eight, with a "Show me" link to the screen where each one appears. Blockers that leave nothing on screen, such as the missing HPOS declaration, get a boxed note on the screen where you would expect to see them.

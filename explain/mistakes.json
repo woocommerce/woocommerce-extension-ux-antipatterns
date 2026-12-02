@@ -174,5 +174,24 @@
 			}
 		],
 		"group": "blocker"
+	},
+	{
+		"n": 9,
+		"title": "A setting that does nothing",
+		"short": "Setting does nothing",
+		"group": "ux",
+		"sees": "A \"Let shoppers close the banner\" checkbox that saves without complaint, but the banner never gets a close button, whether the box is ticked or not.",
+		"why": "Merchants trust what the settings screen tells them. When a control has no effect they assume the plugin is broken, or worse, that it did what it said. In real reviews this is the most common finding: a switch or option that saves but changes nothing.",
+		"good": "Read every option it saves, and test each one on a fresh store with a block theme before submitting. Remove any control that isn't built yet.",
+		"code": "includes/admin.php saves it; includes/banner.php never reads it",
+		"show": {
+			"admin": "admin.php?page=shoutbox"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: testing (users must be able to perform every action)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/"
+			}
+		]
 	}
 ]
