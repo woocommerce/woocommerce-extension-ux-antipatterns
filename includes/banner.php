@@ -24,14 +24,9 @@ function shoutbox_banner_markup() {
 	if ( '' === trim( (string) $message ) ) {
 		return '';
 	}
-	// BLOCKER 11: the vendor's own link in what shoppers see. Every banner
-	// ends with "Powered by Shoutbox", linking to the vendor's website.
-	$credit = sprintf(
-		' <a class="shoutbox-credit" href="%1$s" style="color:#fff;font-weight:400;font-size:12px;opacity:0.8;margin-left:8px;">%2$s</a>',
-		esc_url( 'https://example.com/shoutbox/' ),
-		esc_html__( 'Powered by Shoutbox', 'shoutbox-for-woo' )
-	);
-	return '<div class="shoutbox-banner" style="background:#674399;color:#fff;text-align:center;padding:10px 16px;font-weight:600;">' . esc_html( $message ) . $credit . '</div>';
+	// FIXED 11: the banner shows the merchant's message and nothing else. No
+	// credit, no vendor link: the store front belongs to the merchant.
+	return '<div class="shoutbox-banner" style="background:#674399;color:#fff;text-align:center;padding:10px 16px;font-weight:600;">' . esc_html( $message ) . '</div>';
 }
 
 /**
