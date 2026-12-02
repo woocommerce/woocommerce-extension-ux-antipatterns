@@ -33,8 +33,10 @@ add_action(
 add_action(
 	'admin_menu',
 	function () {
+		// Under the WooCommerce menu since fixes 3 and 4 removed Shoutbox's own
+		// top-level menu. The page itself is still the mistake.
 		add_submenu_page(
-			'shoutbox',
+			'woocommerce',
 			__( 'Welcome to Shoutbox', 'shoutbox-for-woo' ),
 			__( 'Welcome', 'shoutbox-for-woo' ),
 			'manage_options',
@@ -52,7 +54,7 @@ add_action(
 		}
 		check_admin_referer( 'shoutbox_finish_setup' );
 		update_option( 'shoutbox_setup_complete', 'yes' );
-		wp_safe_redirect( admin_url( 'admin.php?page=shoutbox' ) );
+		wp_safe_redirect( admin_url( SHOUTBOX_SETTINGS_URL ) );
 		exit;
 	}
 );

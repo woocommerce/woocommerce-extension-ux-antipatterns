@@ -8,6 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+define( 'SHOUTBOX_SETTINGS_URL', 'admin.php?page=wc-settings&tab=shoutbox' );
 define( 'SHOUTBOX_DOCS_URL', 'https://github.com/woocommerce/woocommerce-extension-ux-antipatterns#readme' );
 
 // FIXED 10: a Settings link first among the row's actions, and a Docs link
@@ -17,7 +18,7 @@ add_filter(
 	function ( $links ) {
 		array_unshift(
 			$links,
-			'<a href="' . esc_url( admin_url( 'admin.php?page=shoutbox' ) ) . '">' . esc_html__( 'Settings', 'shoutbox-for-woo' ) . '</a>'
+			'<a href="' . esc_url( admin_url( SHOUTBOX_SETTINGS_URL ) ) . '">' . esc_html__( 'Settings', 'shoutbox-for-woo' ) . '</a>'
 		);
 		return $links;
 	}
@@ -35,128 +36,34 @@ add_filter(
 	2
 );
 
-// BLOCKER 3: a top-level admin menu, pinned right under Dashboard.
-add_action(
-	'admin_menu',
-	function () {
-		// PLUGIN UX 14: one plugin, three names. The Plugins screen says
-		// "Shoutbox for Woo", the menu says "Shoutbox", the browser tab says
-		// "SB Announcer" and the settings section says "Promo Bar".
-		add_menu_page(
-			__( 'SB Announcer', 'shoutbox-for-woo' ),
-			__( 'Shoutbox', 'shoutbox-for-woo' ),
-			'manage_options',
-			'shoutbox',
-			'shoutbox_render_settings_page',
-			'dashicons-megaphone',
-			2
-		);
+// FIXED 3 and FIXED 4: no top-level menu. The settings live in WooCommerce,
+// as a Shoutbox tab in WooCommerce > Settings, built with WC_Settings_Page so
+// WooCommerce draws, saves and validates the fields.
+add_filter(
+	'woocommerce_get_settings_pages',
+	function ( $pages ) {
+		require_once SHOUTBOX_DIR . 'includes/class-shoutbox-settings-page.php';
+		$pages[] = new Shoutbox_Settings_Page();
+		return $pages;
 	}
 );
 
-// BLOCKER 4: settings live under the plugin's own top-level menu instead of
-// inside WooCommerce (a WooCommerce > Settings tab, or a page under the
-// WooCommerce menu).
+/**
+ * Whether the current admin screen is Shoutbox's settings tab.
+ *
+ * @return bool
+ */
+function shoutbox_is_settings_screen() {
+	$screen = get_current_screen();
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check.
+	return $screen && 'woocommerce_page_wc-settings' === $screen->id && isset( $_GET['tab'] ) && 'shoutbox' === $_GET['tab'];
+}
+
+// Anything that used to sit under the settings form, such as the upgrade box
+// (blocker 6), now follows the WooCommerce settings form.
 add_action(
-	'admin_init',
+	'woocommerce_after_settings_shoutbox',
 	function () {
-		register_setting(
-			'shoutbox',
-			'shoutbox_message',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
-				'default'           => __( 'Free shipping on orders over $50!', 'shoutbox-for-woo' ),
-			)
-		);
-		add_settings_section( 'shoutbox_main', __( 'Promo Bar Settings', 'shoutbox-for-woo' ), '__return_false', 'shoutbox' );
-		add_settings_field(
-			'shoutbox_message',
-			__( 'Shout message', 'shoutbox-for-woo' ),
-			function () {
-				printf(
-					'<input type="text" class="regular-text" name="shoutbox_message" value="%s" />',
-					esc_attr( get_option( 'shoutbox_message' ) )
-				);
-			},
-			'shoutbox',
-			'shoutbox_main'
-		);
-
-		// PLUGIN UX 15: a setting with no guidance. "Show on" wants page slugs
-		// separated by commas, such as "home, shop, cart", and nothing on the
-		// screen says so: no description, no example, no placeholder.
-		register_setting(
-			'shoutbox',
-			'shoutbox_show_on',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
-				'default'           => '',
-			)
-		);
-		add_settings_field(
-			'shoutbox_show_on',
-			__( 'Show on', 'shoutbox-for-woo' ),
-			function () {
-				printf(
-					'<input type="text" class="regular-text" name="shoutbox_show_on" value="%s" />',
-					esc_attr( get_option( 'shoutbox_show_on', '' ) )
-				);
-			},
-			'shoutbox',
-			'shoutbox_main'
-		);
-
-		// BLOCKER 9: a setting that does nothing. "Let shoppers close the
-		// banner" is saved, but includes/banner.php never reads it, so the
-		// banner has no close button whatever the merchant picks.
-		register_setting(
-			'shoutbox',
-			'shoutbox_dismissible',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'shoutbox_sanitize_yes_no',
-				'default'           => 'yes',
-			)
-		);
-		add_settings_field(
-			'shoutbox_dismissible',
-			__( 'Let shoppers close the banner', 'shoutbox-for-woo' ),
-			function () {
-				printf(
-					'<label><input type="checkbox" name="shoutbox_dismissible" value="yes" %1$s /> %2$s</label>',
-					checked( 'yes', get_option( 'shoutbox_dismissible', 'yes' ), false ),
-					esc_html__( 'Show a close button on the banner', 'shoutbox-for-woo' )
-				);
-			},
-			'shoutbox',
-			'shoutbox_main'
-		);
+		do_action( 'shoutbox_after_settings_form' );
 	}
 );
-
-function shoutbox_sanitize_yes_no( $value ) {
-	return 'yes' === $value ? 'yes' : 'no';
-}
-
-function shoutbox_render_settings_page() {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return;
-	}
-	// FIXED 7: the standard WordPress settings page: the default heading, a
-	// form table and the core Save button, with no plugin stylesheet.
-	?>
-	<div class="wrap">
-		<h1><?php esc_html_e( 'Shoutbox', 'shoutbox-for-woo' ); ?></h1>
-		<form action="options.php" method="post">
-			<?php
-			settings_fields( 'shoutbox' );
-			do_settings_sections( 'shoutbox' );
-			submit_button();
-			?>
-		</form>
-		<?php do_action( 'shoutbox_after_settings_form' ); ?>
-	</div>
-	<?php
-}

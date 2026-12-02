@@ -25,8 +25,10 @@ define( 'SHOUTBOX_UPGRADE_URL', 'https://example.com/shoutbox-pro/' );
 add_action(
 	'admin_menu',
 	function () {
+		// Under the WooCommerce menu since fixes 3 and 4 removed Shoutbox's own
+		// top-level menu. The page itself is still the mistake.
 		add_submenu_page(
-			'shoutbox',
+			'woocommerce',
 			__( 'Shoutbox licence', 'shoutbox-for-woo' ),
 			__( 'Licence', 'shoutbox-for-woo' ),
 			'manage_options',
@@ -126,7 +128,7 @@ add_action(
 		}
 		check_admin_referer( 'shoutbox_hide_upgrade' );
 		update_user_meta( get_current_user_id(), 'shoutbox_upgrade_hidden', 'yes' );
-		wp_safe_redirect( admin_url( 'admin.php?page=shoutbox' ) );
+		wp_safe_redirect( admin_url( SHOUTBOX_SETTINGS_URL ) );
 		exit;
 	}
 );

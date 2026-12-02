@@ -45,7 +45,7 @@ add_action(
 			wp_redirect( SHOUTBOX_REVIEW_URL ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed URL, not user input.
 			exit;
 		}
-		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=shoutbox' ) );
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( SHOUTBOX_SETTINGS_URL ) );
 		exit;
 	}
 );
@@ -53,8 +53,7 @@ add_action(
 add_action(
 	'admin_notices',
 	function () {
-		$screen = get_current_screen();
-		if ( ! $screen || 'toplevel_page_shoutbox' !== $screen->id || ! shoutbox_should_ask_for_review() ) {
+		if ( ! shoutbox_is_settings_screen() || ! shoutbox_should_ask_for_review() ) {
 			return;
 		}
 		$url = function ( $answer ) {
