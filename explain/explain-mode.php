@@ -101,12 +101,15 @@ add_action(
 		if ( ! shoutbox_explain_can_see() ) {
 			return;
 		}
+		$count = count( shoutbox_explain_mistakes() );
 		$bar->add_node(
 			array(
 				'id'    => 'shoutbox-explain',
-				'title' => '<span class="ab-icon dashicons dashicons-warning" aria-hidden="true"></span><span class="ab-label">' . esc_html__( "What's wrong? (8)", 'shoutbox-for-woo' ) . '</span>',
+				/* translators: %d: number of planted mistakes. */
+				'title' => '<span class="ab-icon dashicons dashicons-warning" aria-hidden="true"></span><span class="ab-label">' . esc_html( sprintf( __( "What's wrong? (%d)", 'shoutbox-for-woo' ), $count ) ) . '</span>',
 				'href'  => '#shoutbox-explain',
-				'meta'  => array( 'title' => esc_attr__( 'Explain mode: show the 8 planted mistakes', 'shoutbox-for-woo' ) ),
+				/* translators: %d: number of planted mistakes. */
+				'meta'  => array( 'title' => esc_attr( sprintf( __( 'Explain mode: show the %d planted mistakes', 'shoutbox-for-woo' ), $count ) ) ),
 			)
 		);
 	},

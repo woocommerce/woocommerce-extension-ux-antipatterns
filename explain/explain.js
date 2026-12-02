@@ -249,7 +249,7 @@
 		popover.textContent = '';
 
 		var head = el( 'div', 'sbx-pop-head' );
-		head.appendChild( el( 'span', 'sbx-pop-kicker', 'Mistake ' + n + ' of ' + mistakes.length ) );
+		head.appendChild( el( 'span', 'sbx-pop-kicker', 'Mistake ' + n + ' of ' + mistakes.length + ( m.group === 'blocker' ? ' · blocker' : ' · plugin UX' ) ) );
 		var close = el( 'button', 'sbx-pop-close', '×' );
 		close.type = 'button';
 		close.setAttribute( 'aria-label', 'Close' );
@@ -270,7 +270,11 @@
 		section( body, 'Why it is a problem', m.why );
 		section( body, 'What a good extension does', m.good );
 
-		body.appendChild( el( 'h3', 'sbx-pop-h', m.rules.length > 1 ? 'The rules it breaks' : 'The rule it breaks' ) );
+		if ( ! m.rules.length ) {
+			section( body, 'The rule it breaks', 'No public guideline page covers this yet. Marketplace reviewers flag it as review practice.' );
+		} else {
+			body.appendChild( el( 'h3', 'sbx-pop-h', m.rules.length > 1 ? 'The rules it breaks' : 'The rule it breaks' ) );
+		}
 		var list = el( 'ul', 'sbx-pop-rules' );
 		m.rules.forEach( function ( r ) {
 			var li = el( 'li' );
@@ -282,7 +286,9 @@
 			li.appendChild( a );
 			list.appendChild( li );
 		} );
-		body.appendChild( list );
+		if ( m.rules.length ) {
+			body.appendChild( list );
+		}
 		body.appendChild( el( 'p', 'sbx-pop-code', 'In the code: ' + m.code ) );
 		popover.appendChild( body );
 
@@ -498,7 +504,10 @@
 		head.appendChild( close );
 		panel.appendChild( head );
 
-		panel.appendChild( el( 'p', 'sbx-panel-intro', 'This plugin breaks 8 Woo Marketplace guidelines on purpose. Red numbers mark each one on the page. Click a number to see why it is a problem and which guideline it breaks.' ) );
+		var blockers = mistakes.filter( function ( m ) {
+			return m.group === 'blocker';
+		} ).length;
+		panel.appendChild( el( 'p', 'sbx-panel-intro', 'This plugin makes ' + mistakes.length + ' mistakes on purpose: ' + blockers + ' that stop a Woo Marketplace review, and ' + ( mistakes.length - blockers ) + ' plugin UX problems reviewers flag too. Red numbers mark each one on the page. Click a number to see why it is a problem and which guideline it breaks.' ) );
 
 		var toggleWrap = el( 'label', 'sbx-panel-toggle' );
 		var toggle = el( 'input' );
@@ -512,7 +521,12 @@
 		panel.appendChild( toggleWrap );
 
 		var list = el( 'ol', 'sbx-panel-list' );
+		var lastGroup = '';
 		mistakes.forEach( function ( m ) {
+			if ( m.group !== lastGroup ) {
+				lastGroup = m.group;
+				list.appendChild( el( 'li', 'sbx-panel-group', m.group === 'blocker' ? 'Blockers: these stop approval' : 'Plugin UX: reviewers flag these too' ) );
+			}
 			var li = el( 'li', 'sbx-panel-item' );
 			var b = badge( m.n );
 			b.addEventListener( 'click', function () {

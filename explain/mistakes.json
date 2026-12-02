@@ -23,7 +23,8 @@
 				"label": "WooCommerce: Cart and Checkout blocks (which extensions Woo checks)",
 				"url": "https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/"
 			}
-		]
+		],
+		"group": "blocker"
 	},
 	{
 		"n": 2,
@@ -45,7 +46,8 @@
 				"label": "WooCommerce: HPOS recipe book",
 				"url": "https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/recipe-book/"
 			}
-		]
+		],
+		"group": "blocker"
 	},
 	{
 		"n": 3,
@@ -63,7 +65,8 @@
 				"label": "WooCommerce UX guidelines: navigation",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/navigation/"
 			}
-		]
+		],
+		"group": "blocker"
 	},
 	{
 		"n": 4,
@@ -81,7 +84,8 @@
 				"label": "WooCommerce UX guidelines: navigation",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/navigation/"
 			}
-		]
+		],
+		"group": "blocker"
 	},
 	{
 		"n": 5,
@@ -99,7 +103,8 @@
 				"label": "WooCommerce UX guidelines: onboarding",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
 			}
-		]
+		],
+		"group": "blocker"
 	},
 	{
 		"n": 6,
@@ -121,7 +126,8 @@
 				"label": "Woo Marketplace: monetization expectations",
 				"url": "https://developer.woocommerce.com/docs/woo-marketplace/monetization-expectations/"
 			}
-		]
+		],
+		"group": "blocker"
 	},
 	{
 		"n": 7,
@@ -147,7 +153,8 @@
 				"label": "Woo Marketplace team: custom UI far from WooCommerce patterns is a common rejection reason",
 				"url": "https://developer.woocommerce.com/2025/04/25/event-recap-lets-talk-about-the-woocommerce-marketplace/"
 			}
-		]
+		],
+		"group": "blocker"
 	},
 	{
 		"n": 8,
@@ -165,6 +172,7 @@
 				"label": "WooCommerce: Cart and Checkout blocks",
 				"url": "https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/"
 			}
-		]
+		],
+		"group": "blocker"
 	}
 ]
