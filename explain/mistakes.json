@@ -230,5 +230,24 @@
 			"admin": "admin.php?page=shoutbox"
 		},
 		"rules": []
+	},
+	{
+		"n": 12,
+		"title": "A setting with no guidance",
+		"short": "No guidance",
+		"group": "ux",
+		"sees": "A \"Show on\" box with nothing else: no description, no example and no placeholder. It only works if you type page slugs separated by commas, such as \"home, shop, cart\".",
+		"why": "A merchant can't guess a format the screen never shows. They type \"Cart page\" or a full web address, the banner quietly disappears, and they don't know why. Reviewers flag settings and empty screens that leave merchants to work it out alone.",
+		"good": "Give every field a one-line description and an example, or better, use a control that can't be filled in wrong, such as a list of pages to tick. Show helpful empty states.",
+		"code": "includes/admin.php, used in includes/banner.php",
+		"show": {
+			"admin": "admin.php?page=shoutbox"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: onboarding (show helpful empty states, give context)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
+			}
+		]
 	}
 ]

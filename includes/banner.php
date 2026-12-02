@@ -27,7 +27,30 @@ function shoutbox_banner_markup() {
 	return '<div class="shoutbox-banner" style="background:#674399;color:#fff;text-align:center;padding:10px 16px;font-weight:600;">' . esc_html( $message ) . '</div>';
 }
 
+/**
+ * Whether the banner belongs on this page, from the "Show on" setting: page
+ * slugs separated by commas, with "home" for the front page and "shop" for the
+ * shop page. Empty means every page.
+ */
+function shoutbox_show_here() {
+	$slugs = array_filter( array_map( 'trim', explode( ',', strtolower( (string) get_option( 'shoutbox_show_on', '' ) ) ) ) );
+	if ( ! $slugs ) {
+		return true;
+	}
+	if ( is_front_page() ) {
+		$slug = 'home';
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$slug = 'shop';
+	} else {
+		$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+	}
+	return in_array( $slug, $slugs, true );
+}
+
 function shoutbox_print_banner() {
+	if ( ! shoutbox_show_here() ) {
+		return;
+	}
 	echo shoutbox_banner_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in shoutbox_banner_markup().
 }
 

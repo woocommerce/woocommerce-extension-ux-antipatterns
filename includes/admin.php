@@ -59,6 +59,31 @@ add_action(
 			'shoutbox_main'
 		);
 
+		// PLUGIN UX 12: a setting with no guidance. "Show on" wants page slugs
+		// separated by commas, such as "home, shop, cart", and nothing on the
+		// screen says so: no description, no example, no placeholder.
+		register_setting(
+			'shoutbox',
+			'shoutbox_show_on',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+				'default'           => '',
+			)
+		);
+		add_settings_field(
+			'shoutbox_show_on',
+			__( 'Show on', 'shoutbox-for-woo' ),
+			function () {
+				printf(
+					'<input type="text" class="regular-text" name="shoutbox_show_on" value="%s" />',
+					esc_attr( get_option( 'shoutbox_show_on', '' ) )
+				);
+			},
+			'shoutbox',
+			'shoutbox_main'
+		);
+
 		// PLUGIN UX 9: a setting that does nothing. "Let shoppers close the
 		// banner" is saved, but includes/banner.php never reads it, so the
 		// banner has no close button whatever the merchant picks.

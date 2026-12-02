@@ -33,6 +33,7 @@ Mistakes 9 to 13 don't stop a review on their own, but Marketplace reviewers rai
 | 9 | A setting that does nothing | "Let shoppers close the banner" saves, but the banner never gets a close button | `includes/admin.php`, `includes/banner.php` | [Testing: users must be able to perform every action](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/) |
 | 10 | No Settings or Docs link on the Plugins row | The row offers Deactivate and "Get Pro", nothing that leads to the settings or to help | `includes/admin.php` (by absence) | [Onboarding: help users with next steps](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/); [Support and documentation](https://developer.woocommerce.com/docs/extensions/best-practices-extensions/support-and-documentation/) |
 | 11 | One plugin, three names | "Shoutbox for Woo" on Plugins, "Shoutbox" in the menu, "SB Announcer" in the browser tab, "Promo Bar Settings" on the settings page | `includes/admin.php` | No public guideline page yet; reviewers ask for one consistent name |
+| 12 | A setting with no guidance | A "Show on" box with no description, example or placeholder; it only works with page slugs separated by commas | `includes/admin.php`, `includes/banner.php` | [Onboarding: show helpful empty states, give context](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/) |
 
 ## Explain mode
 
