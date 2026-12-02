@@ -179,7 +179,7 @@
 		"n": 9,
 		"title": "A setting that does nothing",
 		"short": "Setting does nothing",
-		"group": "ux",
+		"group": "blocker",
 		"sees": "A \"Let shoppers close the banner\" checkbox that saves without complaint, but the banner never gets a close button, whether the box is ticked or not.",
 		"why": "Merchants trust what the settings screen tells them. When a control has no effect they assume the plugin is broken, or worse, that it did what it said. In real reviews this is the most common finding: a switch or option that saves but changes nothing.",
 		"good": "Read every option it saves, and test each one on a fresh store with a block theme before submitting. Remove any control that isn't built yet.",
@@ -198,7 +198,7 @@
 		"n": 10,
 		"title": "No Settings or Docs link on the Plugins row",
 		"short": "No Settings link",
-		"group": "ux",
+		"group": "blocker",
 		"sees": "On the Plugins screen the Shoutbox row offers Deactivate and \"Get Pro\", but no Settings link and no Docs link.",
 		"why": "The Plugins row is where merchants look first after activating, and where they come back to change something later. Without a Settings link they hunt through the menus, and without docs they open a support ticket. Reviewers often ask for exactly these two links.",
 		"good": "Add a Settings link that opens the plugin's tab in WooCommerce > Settings, and a Docs link to its WooCommerce.com documentation. Keep sales links off the row.",
@@ -219,6 +219,25 @@
 	},
 	{
 		"n": 11,
+		"title": "The vendor's link in what shoppers see",
+		"short": "Vendor link",
+		"group": "blocker",
+		"sees": "Every banner on the store ends with \"Powered by Shoutbox\", linking shoppers away to the vendor's website. There is no setting to remove it.",
+		"why": "The merchant paid for the plugin, and the store front is theirs. A credit link advertises the vendor to the merchant's customers and sends them off the store. Reviewers also find vendor links hidden in default text, templates and sample content that merchants may never edit.",
+		"good": "Keep everything shoppers see neutral: no credits, no vendor links, and no vendor names in default text or templates.",
+		"code": "includes/banner.php",
+		"show": {
+			"front": "home"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: best practices (no self promotion)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
+			}
+		]
+	},
+	{
+		"n": 14,
 		"title": "One plugin, three names",
 		"short": "Three names",
 		"group": "ux",
@@ -232,7 +251,7 @@
 		"rules": []
 	},
 	{
-		"n": 12,
+		"n": 15,
 		"title": "A setting with no guidance",
 		"short": "No guidance",
 		"group": "ux",
@@ -247,25 +266,6 @@
 			{
 				"label": "WooCommerce UX guidelines: onboarding (show helpful empty states, give context)",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
-			}
-		]
-	},
-	{
-		"n": 13,
-		"title": "The vendor's link in what shoppers see",
-		"short": "Vendor link",
-		"group": "ux",
-		"sees": "Every banner on the store ends with \"Powered by Shoutbox\", linking shoppers away to the vendor's website. There is no setting to remove it.",
-		"why": "The merchant paid for the plugin, and the store front is theirs. A credit link advertises the vendor to the merchant's customers and sends them off the store. Reviewers also find vendor links hidden in default text, templates and sample content that merchants may never edit.",
-		"good": "Keep everything shoppers see neutral: no credits, no vendor links, and no vendor names in default text or templates.",
-		"code": "includes/banner.php",
-		"show": {
-			"front": "home"
-		},
-		"rules": [
-			{
-				"label": "WooCommerce UX guidelines: best practices (no self promotion)",
-				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
 			}
 		]
 	}

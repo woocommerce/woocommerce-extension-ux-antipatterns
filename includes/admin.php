@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// PLUGIN UX 10 (by absence): no Settings or Docs link on the Plugins row.
+// BLOCKER 10 (by absence): no Settings or Docs link on the Plugins row.
 // The only link the plugin adds there is "Get Pro" (blocker 6), so once setup
 // is done nothing on the Plugins screen leads back to the settings or to help.
 
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'admin_menu',
 	function () {
-		// PLUGIN UX 11: one plugin, three names. The Plugins screen says
+		// PLUGIN UX 14: one plugin, three names. The Plugins screen says
 		// "Shoutbox for Woo", the menu says "Shoutbox", the browser tab says
 		// "SB Announcer" and the settings section says "Promo Bar".
 		add_menu_page(
@@ -60,7 +60,7 @@ add_action(
 			'shoutbox_main'
 		);
 
-		// PLUGIN UX 12: a setting with no guidance. "Show on" wants page slugs
+		// PLUGIN UX 15: a setting with no guidance. "Show on" wants page slugs
 		// separated by commas, such as "home, shop, cart", and nothing on the
 		// screen says so: no description, no example, no placeholder.
 		register_setting(
@@ -85,7 +85,7 @@ add_action(
 			'shoutbox_main'
 		);
 
-		// PLUGIN UX 9: a setting that does nothing. "Let shoppers close the
+		// BLOCKER 9: a setting that does nothing. "Let shoppers close the
 		// banner" is saved, but includes/banner.php never reads it, so the
 		// banner has no close button whatever the merchant picks.
 		register_setting(

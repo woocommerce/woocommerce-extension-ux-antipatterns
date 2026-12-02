@@ -24,7 +24,7 @@ function shoutbox_banner_markup() {
 	if ( '' === trim( (string) $message ) ) {
 		return '';
 	}
-	// PLUGIN UX 13: the vendor's own link in what shoppers see. Every banner
+	// BLOCKER 11: the vendor's own link in what shoppers see. Every banner
 	// ends with "Powered by Shoutbox", linking to the vendor's website.
 	$credit = sprintf(
 		' <a class="shoutbox-credit" href="%1$s" style="color:#fff;font-weight:400;font-size:12px;opacity:0.8;margin-left:8px;">%2$s</a>',

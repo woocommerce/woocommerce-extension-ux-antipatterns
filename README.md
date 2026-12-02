@@ -12,7 +12,7 @@ Try it in Playground: [open the bad build](https://playground.wordpress.net/?blu
 
 ## What is wrong with it
 
-Mistakes 1 to 8 are blockers: each one stops a Marketplace UX review until it's fixed.
+Each of these blockers stops a Marketplace UX review until it's fixed. Every one is marked `BLOCKER n` in the code.
 
 | # | Blocker | What the merchant sees | Where | Guideline it breaks |
 |---|---|---|---|---|
@@ -24,20 +24,18 @@ Mistakes 1 to 8 are blockers: each one stops a Marketplace UX review until it's 
 | 6 | Its own licensing screen and upsells | A licence screen, a licence notice that won't close, a bold "Get Pro" link on Plugins, an "Upgrade to Shoutbox Pro" box | `includes/licensing.php` | [Best practices: no self promotion](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/); [Monetization expectations](https://developer.woocommerce.com/docs/woo-marketplace/monetization-expectations/): Marketplace billing and licensing go through Woo |
 | 7 | A custom settings UI | A settings page built from scratch: its own header, tagline, "Core" badge, panels and buttons | `includes/branding.php`, `assets/admin.css`, `includes/admin.php` | [Best practices: don't alter the core interface](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/); [Extension guidelines: use existing WordPress and WooCommerce UI](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/); custom UI that strays from WooCommerce patterns is a [common rejection reason](https://developer.woocommerce.com/2025/04/25/event-recap-lets-talk-about-the-woocommerce-marketplace/) |
 | 8 | Broken on the block checkout | The banner shows everywhere except the Cart and Checkout blocks | `includes/banner.php` | [Cart and Checkout blocks](https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/): not all classic hooks work, and incompatible extensions must declare it |
-
-Every planted blocker is marked `BLOCKER n` in the code.
+| 9 | A setting that does nothing | "Let shoppers close the banner" saves, but the banner never gets a close button | `includes/admin.php`, `includes/banner.php` | [Testing: users must be able to perform every action](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/) |
+| 10 | No Settings or Docs link on the Plugins row | The row offers Deactivate and "Get Pro", nothing that leads to the settings or to help | `includes/admin.php` (by absence) | [Onboarding: help users with next steps](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/); [Support and documentation](https://developer.woocommerce.com/docs/extensions/best-practices-extensions/support-and-documentation/) |
+| 11 | The vendor's link in what shoppers see | Every banner ends with "Powered by Shoutbox", linking shoppers to the vendor's website | `includes/banner.php` | [Best practices: no self promotion](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/) |
 
 ## Plugin UX: reviewers flag these too
 
-Mistakes 9 to 13 don't stop a review on their own, but Marketplace reviewers raise them again and again, because they're what a merchant runs into inside the plugin's own screens. Each is marked `PLUGIN UX n` in the code.
+These don't stop a review on their own, but reviewers raise them often, because they're what a merchant runs into inside the plugin's own screens. Each is marked `PLUGIN UX n` in the code.
 
 | # | Mistake | What the merchant sees | Where | Guideline |
 |---|---|---|---|---|
-| 9 | A setting that does nothing | "Let shoppers close the banner" saves, but the banner never gets a close button | `includes/admin.php`, `includes/banner.php` | [Testing: users must be able to perform every action](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/) |
-| 10 | No Settings or Docs link on the Plugins row | The row offers Deactivate and "Get Pro", nothing that leads to the settings or to help | `includes/admin.php` (by absence) | [Onboarding: help users with next steps](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/); [Support and documentation](https://developer.woocommerce.com/docs/extensions/best-practices-extensions/support-and-documentation/) |
-| 11 | One plugin, three names | "Shoutbox for Woo" on Plugins, "Shoutbox" in the menu, "SB Announcer" in the browser tab, "Promo Bar Settings" on the settings page | `includes/admin.php` | No public guideline page yet; reviewers ask for one consistent name |
-| 12 | A setting with no guidance | A "Show on" box with no description, example or placeholder, though it only works with page slugs separated by commas. Fields whose meaning is obvious need no help text; this one isn't | `includes/admin.php`, `includes/banner.php` | [Onboarding: show helpful empty states, give context](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/) |
-| 13 | The vendor's link in what shoppers see | Every banner ends with "Powered by Shoutbox", linking shoppers to the vendor's website | `includes/banner.php` | [Best practices: no self promotion](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/) |
+| 14 | One plugin, three names | "Shoutbox for Woo" on Plugins, "Shoutbox" in the menu, "SB Announcer" in the browser tab, "Promo Bar Settings" on the settings page | `includes/admin.php` | No public guideline page yet; reviewers ask for one consistent name |
+| 15 | A setting with no guidance | A "Show on" box with no description, example or placeholder, though it only works with page slugs separated by commas. Fields whose meaning is obvious need no help text; this one isn't | `includes/admin.php`, `includes/banner.php` | [Onboarding: show helpful empty states, give context](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/) |
 
 ## Explain mode
 
