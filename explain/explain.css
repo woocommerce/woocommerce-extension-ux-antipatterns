@@ -58,8 +58,70 @@
 	font-weight: 700;
 }
 
-.sbx-badge:not(:has(.sbx-badge-label)) {
+/* Quiet by default: just the number. The label shows on hover, on keyboard
+   focus, and for the mistake whose pop-up is open. */
+.sbx-badge {
 	padding-right: 2px;
+}
+
+.sbx-badge .sbx-badge-label {
+	display: none;
+}
+
+.sbx-badge:hover,
+.sbx-badge:focus-visible,
+.sbx-badge.sbx-current {
+	padding-right: 8px;
+}
+
+.sbx-badge:hover .sbx-badge-label,
+.sbx-badge:focus-visible .sbx-badge-label,
+.sbx-badge.sbx-current .sbx-badge-label {
+	display: inline;
+}
+
+/* The admin menu is too narrow for a label. */
+#adminmenu .sbx-badge .sbx-badge-label {
+	display: none;
+}
+
+#adminmenu .sbx-badge.sbx-current {
+	padding-right: 2px;
+}
+
+/* A quiet badge is a solid red dot with a white number. */
+.sbx-badge .sbx-badge-num {
+	background: transparent;
+	color: #fff;
+}
+
+.sbx-badge:hover .sbx-badge-num,
+.sbx-badge:focus-visible .sbx-badge-num,
+.sbx-badge.sbx-current .sbx-badge-num,
+.sbx-panel .sbx-badge .sbx-badge-num {
+	background: #fff;
+	color: var(--sbx-red);
+}
+
+/* Focus: while one mistake is open, the others step back. */
+.sbx-focus .sbx-badge:not(.sbx-current):not(.sbx-panel .sbx-badge) {
+	background: #8c8f94;
+	box-shadow: 0 0 0 2px #fff;
+	opacity: 0.6;
+}
+
+.sbx-focus .sbx-badge:not(.sbx-current):not(.sbx-panel .sbx-badge) .sbx-badge-num {
+	background: transparent;
+	color: #fff;
+}
+
+.sbx-focus .sbx-badge:not(.sbx-current):not(.sbx-panel .sbx-badge):hover {
+	opacity: 1;
+}
+
+.sbx-focus .sbx-callout:not(.sbx-current),
+.sbx-focus .sbx-missing:not(.sbx-current) {
+	opacity: 0.45;
 }
 
 /* In the admin menu the badge sits at the end of the item. */

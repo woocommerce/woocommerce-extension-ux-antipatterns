@@ -26,7 +26,7 @@
 	var lastFocus = null;
 	var currentN = 0;
 	var dragged = false;
-	var lit = null;
+	var lit = [];
 
 	function el( tag, className, text ) {
 		var node = document.createElement( tag );
@@ -90,11 +90,11 @@
 		}
 	}
 
-	function mark( n, selector, where, label, closest ) {
+	function mark( n, selector, where, closest ) {
 		document.querySelectorAll( selector ).forEach( function ( found ) {
 			var target = closest ? found.closest( closest ) : found;
 			if ( target && ! target.querySelector( ':scope > .sbx-badge[data-sbx="' + n + '"]' ) ) {
-				var b = badge( n, label );
+				var b = badge( n, byN[ n ].short );
 				b.sbxTarget = target;
 				place( target, b, where );
 			}
@@ -119,7 +119,7 @@
 		var screen = ctx.screen || '';
 
 		// 1: the Plugins row has no "Requires: WooCommerce" line.
-		mark( 1, 'tr[data-plugin$="/shoutbox-for-woo.php"] .plugin-version-author-uri', 'after', 'No "Requires: WooCommerce" line' );
+		mark( 1, 'tr[data-plugin$="/shoutbox-for-woo.php"] .plugin-version-author-uri', 'after' );
 
 		// 2: WooCommerce's Features screen doesn't list Shoutbox at all.
 		if ( screen === 'woocommerce_page_wc-settings' && params.get( 'tab' ) === 'advanced' && params.get( 'section' ) === 'features' ) {
@@ -130,23 +130,23 @@
 		mark( 3, '#toplevel_page_shoutbox > a .wp-menu-name', 'append' );
 
 		// 4: settings on the plugin's own page.
-		mark( 4, '.sb-admin form[action="options.php"]', 'before', 'Settings on its own page' );
+		mark( 4, '.sb-admin form[action="options.php"]', 'before' );
 
 		// 5: the redirect target and the notice that won't close.
 		if ( screen.indexOf( 'shoutbox-welcome' ) !== -1 ) {
-			mark( 5, '#wpbody-content .wrap > h1', 'append', 'Activation sent you here' );
+			mark( 5, '#wpbody-content .wrap > h1', 'append' );
 		}
-		mark( 5, '.notice a.button[href*="page=shoutbox-welcome"]', 'prepend', 'No close button', 'p' );
+		mark( 5, '.notice a.button[href*="page=shoutbox-welcome"]', 'prepend', 'p' );
 
 		// 6: licensing and upsells.
-		mark( 6, '.notice a[href*="page=shoutbox-licence"]', 'prepend', 'Its own licence', 'p' );
-		mark( 6, 'a[href^="https://example.com/shoutbox-pro"]', 'after', 'Upsell' );
+		mark( 6, '.notice a[href*="page=shoutbox-licence"]', 'prepend', 'p' );
+		mark( 6, 'a[href^="https://example.com/shoutbox-pro"]', 'after' );
 		if ( screen.indexOf( 'shoutbox-licence' ) !== -1 ) {
-			mark( 6, '#wpbody-content .wrap > h1', 'append', 'Its own licence screen' );
+			mark( 6, '#wpbody-content .wrap > h1', 'append' );
 		}
 
 		// 7: the branded header.
-		mark( 7, '.sb-heading h1', 'append', 'Custom branding' );
+		mark( 7, '.sb-heading h1', 'append' );
 	}
 
 	function markFront() {
@@ -162,8 +162,7 @@
 			place( target, box, block ? 'before' : 'prepend' );
 			return;
 		}
-		var label = ( ctx.isCart || ctx.isCheckout ) ? 'Shows here: this page uses the classic shortcode' : 'Shows here, but not on the block cart and checkout';
-		mark( 8, '.shoutbox-banner', 'append', label );
+		mark( 8, '.shoutbox-banner', 'append' );
 	}
 
 	/* ---------- Pop-up ---------- */
@@ -310,7 +309,7 @@
 		popover.appendChild( foot );
 
 		popover.hidden = false;
-		highlight( anchor );
+		highlight( n );
 		if ( ! dragged ) {
 			position( anchor );
 		}
@@ -400,18 +399,35 @@
 		popover.style.left = spot.left + 'px';
 	}
 
-	// Outline the thing being explained while its pop-up is open.
-	function highlight( anchor ) {
-		if ( lit ) {
-			lit.classList.remove( 'sbx-lit' );
-			lit = null;
-		}
-		var target = anchor && anchor.sbxTarget;
-		if ( ! target ) {
+	// While a pop-up is open, light up every place that mistake shows and dim
+	// the badges of the others, so one mistake has the page's attention.
+	function highlight( n ) {
+		lit.forEach( function ( node ) {
+			node.classList.remove( 'sbx-lit', 'sbx-current' );
+		} );
+		lit = [];
+		document.documentElement.classList.toggle( 'sbx-focus', !! n );
+		if ( ! n ) {
 			return;
 		}
-		lit = target.closest( '#adminmenu li.menu-top' ) || target;
-		lit.classList.add( 'sbx-lit' );
+		document.querySelectorAll( '.sbx-badge[data-sbx="' + n + '"]' ).forEach( function ( b ) {
+			if ( b.closest( '.sbx-panel' ) ) {
+				return;
+			}
+			b.classList.add( 'sbx-current' );
+			lit.push( b );
+			var box = b.closest( '.sbx-callout, .sbx-missing' );
+			if ( box ) {
+				box.classList.add( 'sbx-current' );
+				lit.push( box );
+			}
+			var target = b.sbxTarget;
+			if ( target && target !== box ) {
+				target = target.closest( '#adminmenu li.menu-top' ) || target;
+				target.classList.add( 'sbx-lit' );
+				lit.push( target );
+			}
+		} );
 	}
 
 	// Drag the pop-up by its top strip. It stays where it is dropped until it
@@ -458,7 +474,7 @@
 		popover.hidden = true;
 		currentN = 0;
 		dragged = false;
-		highlight( null );
+		highlight( 0 );
 		if ( lastFocus && lastFocus.focus ) {
 			lastFocus.focus( { preventScroll: true } );
 		}
