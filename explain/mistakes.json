@@ -1,12 +1,12 @@
 [
 	{
 		"n": 1,
-		"title": "No WooCommerce dependency header",
-		"short": "No WooCommerce header",
-		"sees": "The plugin activates on a site without WooCommerce. On the Plugins screen there is no \"Requires: WooCommerce\" line, and WooCommerce's compatibility checks don't know the plugin exists.",
-		"why": "WordPress and WooCommerce read the plugin header to decide what to check. With no \"Requires Plugins\" header, WordPress lets the plugin run without WooCommerce. With no \"WC tested up to\" header, WooCommerce can't warn the merchant when the plugin falls behind.",
-		"good": "Add \"Requires Plugins: woocommerce\", \"WC requires at least\" and \"WC tested up to\" to the header of the main plugin file.",
-		"code": "shoutbox-for-woo.php, the plugin header",
+		"title": "No WooCommerce dependency handling",
+		"short": "No WooCommerce check",
+		"sees": "The plugin activates on a site without WooCommerce, and keeps running when WooCommerce is turned off later: the banner still shows and the settings still open, with no notice that anything is missing. On the Plugins screen there is no \"Requires: WooCommerce\" line and no developer name.",
+		"why": "WordPress and WooCommerce read the plugin header to decide what to check. With no \"Requires Plugins\" header, WordPress lets the plugin run without WooCommerce. With no \"WC tested up to\" header, WooCommerce can't warn the merchant when the plugin falls behind. And a plugin that half works without WooCommerce leaves the merchant guessing why the store acts strangely.",
+		"good": "Add \"Requires Plugins: woocommerce\", \"WC requires at least\", \"WC tested up to\", \"Developer\" and \"Developer URI\" to the header. At runtime, check that WooCommerce is active before loading anything. If it isn't, load nothing and show one notice that says so.",
+		"code": "shoutbox-for-woo.php, the plugin header and the code that loads the plugin",
 		"show": {
 			"admin": "plugins.php"
 		},
@@ -31,7 +31,7 @@
 		"title": "HPOS not declared",
 		"short": "HPOS not declared",
 		"sees": "Nothing, until something goes wrong. Shoutbox never says whether it works with WooCommerce's order storage (HPOS), so this screen lists it as neither compatible nor incompatible.",
-		"why": "HPOS is the default order storage for new stores. WooCommerce asks every extension to declare whether it supports HPOS, so merchants can switch safely. An extension that stays silent leaves the merchant guessing.",
+		"why": "HPOS is the default order storage for new stores. WooCommerce asks every extension to declare whether it supports HPOS, so merchants can switch safely. An extension that stays silent leaves the merchant guessing. It matters most for extensions that read or write orders. Shoutbox never touches orders, so a reviewer may let this one pass, but the declaration is one line and tells merchants the truth.",
 		"good": "Test with HPOS on, then call FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true ) on the before_woocommerce_init hook.",
 		"code": "shoutbox-for-woo.php, missing on purpose",
 		"show": {

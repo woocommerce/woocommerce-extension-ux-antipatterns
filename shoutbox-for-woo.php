@@ -8,8 +8,11 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: shoutbox-for-woo
  *
- * BLOCKER 1 (by absence): no "Requires Plugins: woocommerce" header and no
- * "WC requires at least" / "WC tested up to" headers.
+ * BLOCKER 1 (by absence): no WooCommerce dependency handling. The header has
+ * no "Requires Plugins: woocommerce", no "WC requires at least" / "WC tested
+ * up to", and no "Developer" / "Developer URI". Below, nothing checks that
+ * WooCommerce is active, so the plugin keeps running without it and never
+ * says so.
  *
  * @package ShoutboxForWoo
  */
@@ -46,8 +49,12 @@ if ( ! shoutbox_is_safe_env() ) {
 	return;
 }
 
+// BLOCKER 1, continued: no class_exists( 'WooCommerce' ) check before the
+// includes load, and no notice when WooCommerce is missing.
+
 // BLOCKER 2 (by absence): HPOS compatibility is never declared through
-// FeaturesUtil::declare_compatibility( 'custom_order_tables', ... ).
+// FeaturesUtil::declare_compatibility( 'custom_order_tables', ... ). It matters
+// most for extensions that touch orders; this one doesn't.
 
 require_once SHOUTBOX_DIR . 'includes/admin.php';
 require_once SHOUTBOX_DIR . 'includes/onboarding.php';
