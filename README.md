@@ -1,15 +1,18 @@
 # Shoutbox for Woo
 
-A WooCommerce extension that is bad on purpose. It plants the UX problems the Woo Marketplace review rejects most often, so vendors and reviewers have one plugin to point at instead of explaining each rule from scratch.
+A WooCommerce extension that is bad on purpose. It plants the UX problems Woo Marketplace reviewers flag most often, so vendors and reviewers have one plugin to point at instead of explaining each rule from scratch.
 
-- `v1.0.0-bad`: every blocker below is planted
-- `v1.0.0-fixed`: the same plugin, one fix commit per blocker, each tied to the guideline it answers
+- `v1.1.0-bad`: every mistake below is planted: 8 blockers and 5 plugin UX problems
+- `v1.0.0-bad`: the 8 blockers only
+- `v1.1.0-fixed` (coming next): the same plugin, one fix commit per mistake, each tied to the guideline it answers
 
 Try it in Playground: [open the bad build](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/woocommerce/woocommerce-extension-ux-antipatterns/main/blueprint.json)
 
 **Do not run this on a real store.** It refuses to activate unless `WP_ENVIRONMENT_TYPE` is `local` or `development`. It has UX problems only: no security holes, no unescaped output, no open endpoints. The licence check never makes a network request.
 
 ## What is wrong with it
+
+Mistakes 1 to 8 are blockers: each one stops a Marketplace UX review until it's fixed.
 
 | # | Blocker | What the merchant sees | Where | Guideline it breaks |
 |---|---|---|---|---|
