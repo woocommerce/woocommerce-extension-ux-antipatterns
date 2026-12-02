@@ -1,18 +1,26 @@
 <?php
 /**
  * Plugin Name: Shoutbox for Woo
+ * Plugin URI: https://github.com/woocommerce/woocommerce-extension-ux-antipatterns
  * Description: A deliberately bad WooCommerce extension. It breaks the Woo Marketplace UX guidelines on purpose so vendors and reviewers have a worked example to point at. Do not run it on a real store.
  * Version: 1.2.0-bad
  * Author: David Rukahu
+ * Developer: David Rukahu
+ * Developer URI: https://github.com/woocommerce/woocommerce-extension-ux-antipatterns
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
+ * Requires Plugins: woocommerce
+ * WC requires at least: 9.0
+ * WC tested up to: 11.3
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: shoutbox-for-woo
  *
- * BLOCKER 1 (by absence): no WooCommerce dependency handling. The header has
- * no "Requires Plugins: woocommerce", no "WC requires at least" / "WC tested
- * up to", and no "Developer" / "Developer URI". Below, nothing checks that
- * WooCommerce is active, so the plugin keeps running without it and never
- * says so.
+ * FIXED 1: WooCommerce dependency handling. "Requires Plugins" stops WordPress
+ * activating the plugin without WooCommerce, the "WC" fields let WooCommerce
+ * check compatibility, and the Developer fields say who maintains it. Below,
+ * nothing loads until WooCommerce is confirmed active; if it is missing, one
+ * notice on the Plugins screen says so.
  *
  * @package ShoutboxForWoo
  */
@@ -49,22 +57,55 @@ if ( ! shoutbox_is_safe_env() ) {
 	return;
 }
 
-// BLOCKER 1, continued: no class_exists( 'WooCommerce' ) check before the
-// includes load, and no notice when WooCommerce is missing.
-
 // BLOCKER 2 (by absence): HPOS compatibility is never declared through
 // FeaturesUtil::declare_compatibility( 'custom_order_tables', ... ). It matters
 // most for extensions that touch orders; this one doesn't.
 
-require_once SHOUTBOX_DIR . 'includes/admin.php';
-require_once SHOUTBOX_DIR . 'includes/onboarding.php';
-require_once SHOUTBOX_DIR . 'includes/licensing.php';
-require_once SHOUTBOX_DIR . 'includes/rating.php';
-require_once SHOUTBOX_DIR . 'includes/branding.php';
-require_once SHOUTBOX_DIR . 'includes/banner.php';
+// BLOCKER 5, first half: remember the activation so includes/onboarding.php
+// can redirect. Activation hooks have to be registered while the main file
+// loads, before the WooCommerce check below runs.
+register_activation_hook(
+	__FILE__,
+	function () {
+		set_transient( 'shoutbox_activation_redirect', 1, 30 );
+	}
+);
 
-// Explain mode: badges and pop-ups that point out each blocker. Not one of the
-// mistakes; delete the explain/ folder to get the bare bad build.
-if ( file_exists( SHOUTBOX_DIR . 'explain/explain-mode.php' ) ) {
-	require_once SHOUTBOX_DIR . 'explain/explain-mode.php';
+// FIXED 1: load nothing until WooCommerce is active. "Requires Plugins" covers
+// the normal case; this covers WooCommerce being removed some other way.
+add_action(
+	'plugins_loaded',
+	function () {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action( 'admin_notices', 'shoutbox_missing_woocommerce_notice' );
+			return;
+		}
+
+		require_once SHOUTBOX_DIR . 'includes/admin.php';
+		require_once SHOUTBOX_DIR . 'includes/onboarding.php';
+		require_once SHOUTBOX_DIR . 'includes/licensing.php';
+		require_once SHOUTBOX_DIR . 'includes/rating.php';
+		require_once SHOUTBOX_DIR . 'includes/branding.php';
+		require_once SHOUTBOX_DIR . 'includes/banner.php';
+
+		// Explain mode: badges and pop-ups that point out each mistake. Not one
+		// of the mistakes; delete the explain/ folder to get the bare build.
+		if ( file_exists( SHOUTBOX_DIR . 'explain/explain-mode.php' ) ) {
+			require_once SHOUTBOX_DIR . 'explain/explain-mode.php';
+		}
+	}
+);
+
+/**
+ * One notice, on the Plugins screen only, when WooCommerce is missing.
+ */
+function shoutbox_missing_woocommerce_notice() {
+	$screen = get_current_screen();
+	if ( ! current_user_can( 'activate_plugins' ) || ! $screen || 'plugins' !== $screen->id ) {
+		return;
+	}
+	printf(
+		'<div class="notice notice-error"><p>%s</p></div>',
+		esc_html__( 'Shoutbox for Woo needs WooCommerce. Activate WooCommerce to show the banner on your store.', 'shoutbox-for-woo' )
+	);
 }

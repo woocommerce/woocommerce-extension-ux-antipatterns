@@ -9,15 +9,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Remember that the plugin was just activated...
-register_activation_hook(
-	SHOUTBOX_FILE,
-	function () {
-		set_transient( 'shoutbox_activation_redirect', 1, 30 );
-	}
-);
-
-// ...then take the merchant away from the Plugins screen to our welcome page.
+// The main file sets a transient on activation (activation hooks must live
+// there). On the next admin page load, take the merchant away from the
+// Plugins screen to our welcome page.
 add_action(
 	'admin_init',
 	function () {
