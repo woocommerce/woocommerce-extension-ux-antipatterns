@@ -57,9 +57,17 @@ if ( ! shoutbox_is_safe_env() ) {
 	return;
 }
 
-// BLOCKER 2 (by absence): HPOS compatibility is never declared through
-// FeaturesUtil::declare_compatibility( 'custom_order_tables', ... ). It matters
-// most for extensions that touch orders; this one doesn't.
+// FIXED 2: declare HPOS compatibility, tested with HPOS switched on.
+// Shoutbox never reads or writes orders, so it works with either order
+// storage, and saying so lets merchants switch without guessing.
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
 
 // BLOCKER 5, first half: remember the activation so includes/onboarding.php
 // can redirect. Activation hooks have to be registered while the main file
