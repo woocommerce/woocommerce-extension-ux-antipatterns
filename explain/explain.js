@@ -148,16 +148,19 @@
 			mark( 6, '#wpbody-content .wrap > h1', 'append' );
 		}
 
+		// 12: the rating request on activation.
+		mark( 12, '.shoutbox-rating a.button', 'prepend', 'p' );
+
 		// 7: the branded header.
 		mark( 7, '.sb-heading h1', 'append' );
 
 		// 10: the Plugins row with no Settings or Docs link.
 		mark( 10, 'tr[data-plugin$="/shoutbox-for-woo.php"] .row-actions', 'append' );
 
-		// 11: the settings section with a third name.
+		// 14: the settings section with a third name.
 		mark( 14, '.sb-admin form[action="options.php"] h2', 'append' );
 
-		// 12: the setting with no guidance.
+		// 15: the setting with no guidance.
 		mark( 15, '.sb-admin input[name="shoutbox_show_on"]', 'append', 'tr', 'th' );
 
 		// 9: the setting that does nothing.

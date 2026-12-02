@@ -59,6 +59,7 @@ if ( ! shoutbox_is_safe_env() ) {
 require_once SHOUTBOX_DIR . 'includes/admin.php';
 require_once SHOUTBOX_DIR . 'includes/onboarding.php';
 require_once SHOUTBOX_DIR . 'includes/licensing.php';
+require_once SHOUTBOX_DIR . 'includes/rating.php';
 require_once SHOUTBOX_DIR . 'includes/branding.php';
 require_once SHOUTBOX_DIR . 'includes/banner.php';
 

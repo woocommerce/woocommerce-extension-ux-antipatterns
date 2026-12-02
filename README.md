@@ -27,6 +27,7 @@ Each of these blockers stops a Marketplace UX review until it's fixed. Every one
 | 9 | A setting that does nothing | "Let shoppers close the banner" saves, but the banner never gets a close button | `includes/admin.php`, `includes/banner.php` | [Testing: users must be able to perform every action](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/) |
 | 10 | No Settings or Docs link on the Plugins row | The row offers Deactivate and "Get Pro", nothing that leads to the settings or to help | `includes/admin.php` (by absence) | [Onboarding: help users with next steps](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/); [Support and documentation](https://developer.woocommerce.com/docs/extensions/best-practices-extensions/support-and-documentation/) |
 | 11 | The vendor's link in what shoppers see | Every banner ends with "Powered by Shoutbox", linking shoppers to the vendor's website | `includes/banner.php` | [Best practices: no self promotion](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/) |
+| 12 | A rating prompt on activation | "Enjoying Shoutbox? Please rate us ★★★★★" appears the moment the plugin is activated, before anything is set up | `includes/rating.php` | [Best practices: present a review request at the right time](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/), not on first launch; [Onboarding: don't display more than one notice](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/) |
 
 ## Plugin UX: reviewers flag these too
 
@@ -34,7 +35,7 @@ These don't stop a review on their own, but reviewers raise them often, because 
 
 | # | Mistake | What the merchant sees | Where | Guideline |
 |---|---|---|---|---|
-| 14 | One plugin, three names | "Shoutbox for Woo" on Plugins, "Shoutbox" in the menu, "SB Announcer" in the browser tab, "Promo Bar Settings" on the settings page | `includes/admin.php` | No public guideline page yet; reviewers ask for one consistent name |
+| 14 | One plugin, three names | "Shoutbox for Woo" on Plugins, "Shoutbox" in the menu, "SB Announcer" in the browser tab, "Promo Bar Settings" on the settings page | `includes/admin.php` | [Best practices: the plugin name should appear at all times in the UI](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/) |
 | 15 | A setting with no guidance | A "Show on" box with no description, example or placeholder, though it only works with page slugs separated by commas. Fields whose meaning is obvious need no help text; this one isn't | `includes/admin.php`, `includes/banner.php` | [Onboarding: show helpful empty states, give context](https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/) |
 
 ## Explain mode

@@ -237,18 +237,46 @@
 		]
 	},
 	{
+		"n": 12,
+		"title": "A rating prompt on activation",
+		"short": "Rating prompt too soon",
+		"group": "blocker",
+		"sees": "\"Enjoying Shoutbox? Please rate us ★★★★★\" appears the moment the plugin is activated, before the merchant has saved a setting or seen the banner on their store.",
+		"why": "A merchant who just activated a plugin has nothing to rate yet. The prompt gets in the way of setup, and asks for five stars from someone who doesn't know if the plugin works. It also adds a third notice next to the setup and licence notices.",
+		"good": "Ask for a review only after the merchant has used the plugin and something went well, such as their first banner going live. Make it easy to close, and don't ask again after a no.",
+		"code": "includes/rating.php",
+		"show": {
+			"admin": "plugins.php"
+		},
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: best practices (present a review request at the right time)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
+			},
+			{
+				"label": "WooCommerce UX guidelines: onboarding (don't display more than one notice)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
+			}
+		]
+	},
+	{
 		"n": 14,
 		"title": "One plugin, three names",
 		"short": "Three names",
 		"group": "ux",
 		"sees": "The Plugins screen says \"Shoutbox for Woo\", the menu says \"Shoutbox\", the browser tab says \"SB Announcer\" and the settings section says \"Promo Bar Settings\".",
-		"why": "Merchants find things by name. When the menu, the settings and the plugin list disagree, they aren't sure they're in the right place, and support has to work out which product they mean. Reviewers have asked vendors to fix this, and a recent review checklist proposed treating it as a blocker.",
+		"why": "Merchants find things by name. When the menu, the settings and the plugin list disagree, they aren't sure they're in the right place, and support has to work out which product they mean. The guidelines ask for one functional name that appears everywhere in the interface.",
 		"good": "Use one product name everywhere: the plugin header, the folder and text domain, the menu or settings tab, page titles and the WooCommerce.com product page. A short form is fine when it's plainly the same name.",
 		"code": "includes/admin.php",
 		"show": {
 			"admin": "admin.php?page=shoutbox"
 		},
-		"rules": []
+		"rules": [
+			{
+				"label": "WooCommerce UX guidelines: best practices (the plugin name should appear at all times in the UI)",
+				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
+			}
+		]
 	},
 	{
 		"n": 15,
