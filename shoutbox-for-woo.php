@@ -85,7 +85,9 @@ add_action(
 		}
 
 		require_once SHOUTBOX_DIR . 'includes/admin.php';
-		require_once SHOUTBOX_DIR . 'includes/licensing.php';
+		// FIXED 6: no licence screen, licence notice, "Get Pro" link or upgrade
+		// box. On the Marketplace, WooCommerce.com handles licences and updates,
+		// and anything extra is sold on the product page, not inside wp-admin.
 		require_once SHOUTBOX_DIR . 'includes/rating.php';
 		require_once SHOUTBOX_DIR . 'includes/banner.php';
 

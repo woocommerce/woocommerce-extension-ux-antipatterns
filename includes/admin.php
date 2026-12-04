@@ -58,12 +58,3 @@ function shoutbox_is_settings_screen() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check.
 	return $screen && 'woocommerce_page_wc-settings' === $screen->id && isset( $_GET['tab'] ) && 'shoutbox' === $_GET['tab'];
 }
-
-// Anything that used to sit under the settings form, such as the upgrade box
-// (blocker 6), now follows the WooCommerce settings form.
-add_action(
-	'woocommerce_after_settings_shoutbox',
-	function () {
-		do_action( 'shoutbox_after_settings_form' );
-	}
-);
