@@ -12,8 +12,8 @@
  * The licence check never makes a network request. Every key reads as
  * invalid, so the licence notice never goes away.
  *
- * BLOCKER 13: a guilt-trip upgrade button. The only way to close the upgrade
- * box is a link that reads "No thanks, I don't want more sales".
+ * FIXED 13: the upgrade box closes with a plain "Dismiss" button that carries
+ * the same weight as the upgrade button and says nothing about the merchant.
  *
  * @package ShoutboxForWoo
  */
@@ -152,11 +152,11 @@ add_action(
 			echo '<li>' . esc_html( $feature ) . '</li>';
 		}
 		echo '</ul><a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( SHOUTBOX_UPGRADE_URL ) . '">' . esc_html__( 'Upgrade to Shoutbox Pro', 'shoutbox-for-woo' ) . '</a>';
-		// BLOCKER 13: the decline link shames the merchant for saying no.
+		// FIXED 13: saying no is a plain button with a plain label.
 		printf(
-			' <a class="shoutbox-guilt" href="%1$s" style="margin-left:12px;font-size:12px;color:#8c8f94">%2$s</a>',
+			' <a class="button shoutbox-hide-upgrade" href="%1$s">%2$s</a>',
 			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=shoutbox_hide_upgrade' ), 'shoutbox_hide_upgrade' ) ),
-			esc_html__( "No thanks, I don't want more sales", 'shoutbox-for-woo' )
+			esc_html__( 'Dismiss', 'shoutbox-for-woo' )
 		);
 	}
 );
