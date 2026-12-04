@@ -49,12 +49,12 @@ class Shoutbox_Settings_Page extends WC_Settings_Page {
 				'default' => '',
 				'css'     => 'min-width: 350px;',
 			),
-			// BLOCKER 9: a setting that does nothing. "Let shoppers close the
-			// banner" is saved, but includes/banner.php never reads it, so the
-			// banner has no close button whatever the merchant picks.
+			// FIXED 9: includes/banner.php reads this setting. Ticked, the banner
+			// gets a close button and stays closed for that shopper until the
+			// message changes.
 			array(
 				'title'   => __( 'Let shoppers close the banner', 'shoutbox-for-woo' ),
-				'desc'    => __( 'Show a close button on the banner', 'shoutbox-for-woo' ),
+				'desc'    => __( 'Show a close button on the banner. A shopper who closes it does not see it again until you change the message.', 'shoutbox-for-woo' ),
 				'id'      => 'shoutbox_dismissible',
 				'type'    => 'checkbox',
 				'default' => 'yes',
