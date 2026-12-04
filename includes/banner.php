@@ -69,23 +69,41 @@ JS;
 }
 
 /**
- * Whether the banner belongs on this page, from the "Show on" setting: page
- * slugs separated by commas, with "home" for the front page and "shop" for the
- * shop page. Empty means every page.
+ * The places the banner can show, as the settings list them.
+ *
+ * @return array Place key => label.
+ */
+function shoutbox_banner_places() {
+	return array(
+		'home'     => __( 'Home page', 'shoutbox-for-woo' ),
+		'shop'     => __( 'Shop page', 'shoutbox-for-woo' ),
+		'product'  => __( 'Product pages', 'shoutbox-for-woo' ),
+		'cart'     => __( 'Cart', 'shoutbox-for-woo' ),
+		'checkout' => __( 'Checkout', 'shoutbox-for-woo' ),
+		'other'    => __( 'Other pages', 'shoutbox-for-woo' ),
+	);
+}
+
+/**
+ * Whether the banner belongs on this page, from the "Show on" checkboxes.
+ *
+ * @return bool
  */
 function shoutbox_show_here() {
-	$slugs = array_filter( array_map( 'trim', explode( ',', strtolower( (string) get_option( 'shoutbox_show_on', '' ) ) ) ) );
-	if ( ! $slugs ) {
-		return true;
-	}
 	if ( is_front_page() ) {
-		$slug = 'home';
-	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
-		$slug = 'shop';
+		$place = 'home';
+	} elseif ( is_shop() ) {
+		$place = 'shop';
+	} elseif ( is_product() ) {
+		$place = 'product';
+	} elseif ( is_cart() ) {
+		$place = 'cart';
+	} elseif ( is_checkout() ) {
+		$place = 'checkout';
 	} else {
-		$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+		$place = 'other';
 	}
-	return in_array( $slug, $slugs, true );
+	return 'no' !== get_option( 'shoutbox_show_on_' . $place, 'yes' );
 }
 
 function shoutbox_print_banner() {

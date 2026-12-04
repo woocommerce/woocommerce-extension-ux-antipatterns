@@ -23,7 +23,7 @@ class Shoutbox_Settings_Page extends WC_Settings_Page {
 	 * @return array
 	 */
 	protected function get_settings_for_default_section() {
-		return array(
+		$settings = array(
 			// FIXED 14: one name. The plugin, the settings tab and every page
 			// title say "Shoutbox"; the section and field names say what they
 			// set, in plain words.
@@ -37,16 +37,6 @@ class Shoutbox_Settings_Page extends WC_Settings_Page {
 				'id'      => 'shoutbox_message',
 				'type'    => 'text',
 				'default' => __( 'Free shipping on orders over $50!', 'shoutbox-for-woo' ),
-				'css'     => 'min-width: 350px;',
-			),
-			// PLUGIN UX 15: a setting with no guidance. "Show on" wants page
-			// slugs separated by commas, such as "home, shop, cart", and nothing
-			// on the screen says so: no description, no example, no placeholder.
-			array(
-				'title'   => __( 'Show on', 'shoutbox-for-woo' ),
-				'id'      => 'shoutbox_show_on',
-				'type'    => 'text',
-				'default' => '',
 				'css'     => 'min-width: 350px;',
 			),
 			// FIXED 9: includes/banner.php reads this setting. Ticked, the banner
@@ -64,5 +54,41 @@ class Shoutbox_Settings_Page extends WC_Settings_Page {
 				'id'   => 'shoutbox_main',
 			),
 		);
+
+		// FIXED 15: "Show on" no longer wants page slugs typed into a box. It
+		// is a list of the places a store has, each one a checkbox, all ticked
+		// to start with, under a line that says what the list does.
+		$places = shoutbox_banner_places();
+		$last   = array_key_last( $places );
+		$where  = array(
+			array(
+				'title' => __( 'Where it shows', 'shoutbox-for-woo' ),
+				'desc'  => __( 'Untick a place to hide the banner there. "Other pages" covers everything not listed, such as blog posts and pages you add later.', 'shoutbox-for-woo' ),
+				'type'  => 'title',
+				'id'    => 'shoutbox_where',
+			),
+		);
+		foreach ( $places as $place => $label ) {
+			$field = array(
+				'desc'          => $label,
+				'id'            => 'shoutbox_show_on_' . $place,
+				'type'          => 'checkbox',
+				'default'       => 'yes',
+				'checkboxgroup' => '',
+			);
+			if ( array_key_first( $places ) === $place ) {
+				$field['title']         = __( 'Show on', 'shoutbox-for-woo' );
+				$field['checkboxgroup'] = 'start';
+			} elseif ( $last === $place ) {
+				$field['checkboxgroup'] = 'end';
+			}
+			$where[] = $field;
+		}
+		$where[] = array(
+			'type' => 'sectionend',
+			'id'   => 'shoutbox_where',
+		);
+
+		return array_merge( $settings, $where );
 	}
 }
