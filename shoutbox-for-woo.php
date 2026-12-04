@@ -69,15 +69,10 @@ add_action(
 	}
 );
 
-// BLOCKER 5, first half: remember the activation so includes/onboarding.php
-// can redirect. Activation hooks have to be registered while the main file
-// loads, before the WooCommerce check below runs.
-register_activation_hook(
-	__FILE__,
-	function () {
-		set_transient( 'shoutbox_activation_redirect', 1, 30 );
-	}
-);
+// FIXED 5: no activation redirect, no welcome page, no setup nag. The banner
+// works the moment the plugin is active, with a default message, and the
+// Settings link on the Plugins row (fix 10) is the next step for anyone who
+// wants to change it.
 
 // FIXED 1: load nothing until WooCommerce is active. "Requires Plugins" covers
 // the normal case; this covers WooCommerce being removed some other way.
@@ -90,7 +85,6 @@ add_action(
 		}
 
 		require_once SHOUTBOX_DIR . 'includes/admin.php';
-		require_once SHOUTBOX_DIR . 'includes/onboarding.php';
 		require_once SHOUTBOX_DIR . 'includes/licensing.php';
 		require_once SHOUTBOX_DIR . 'includes/rating.php';
 		require_once SHOUTBOX_DIR . 'includes/banner.php';
