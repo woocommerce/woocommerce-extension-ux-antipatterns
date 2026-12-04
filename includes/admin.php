@@ -1,7 +1,7 @@
 <?php
 /**
- * Admin screens. Every planted blocker is marked "BLOCKER n" so the fixed
- * build can remove them one commit at a time.
+ * Admin screens. Each fix is marked "FIXED n" in the code, matching the
+ * numbers in the README.
  *
  * @package ShoutboxForWoo
  */

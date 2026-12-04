@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Shoutbox
  * Plugin URI: https://github.com/woocommerce/woocommerce-extension-ux-antipatterns
- * Description: A deliberately bad WooCommerce extension. It breaks the Woo Marketplace UX guidelines on purpose so vendors and reviewers have a worked example to point at. Do not run it on a real store.
- * Version: 1.2.0-bad
+ * Description: The fixed build of a deliberately bad WooCommerce extension. Each Woo Marketplace UX mistake in the bad build is fixed in its own commit, so vendors and reviewers have a worked example to point at. For learning, not for a real store.
+ * Version: 1.2.0-fixed
  * Author: David Rukahu
  * Developer: David Rukahu
  * Developer URI: https://github.com/woocommerce/woocommerce-extension-ux-antipatterns
@@ -44,7 +44,7 @@ register_activation_hook(
 	function () {
 		if ( ! shoutbox_is_safe_env() ) {
 			wp_die(
-				esc_html__( 'Shoutbox is a deliberately broken example and only activates on a local or development site (WP_ENVIRONMENT_TYPE).', 'shoutbox-for-woo' ),
+				esc_html__( 'Shoutbox is a teaching example and only activates on a local or development site (WP_ENVIRONMENT_TYPE).', 'shoutbox-for-woo' ),
 				esc_html__( 'Plugin not activated', 'shoutbox-for-woo' ),
 				array( 'back_link' => true )
 			);

@@ -1,0 +1,43 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/plugins.php#shoutbox-explain",
+	"login": true,
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"WP_ENVIRONMENT_TYPE": "local"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns",
+				"ref": "v1.2.0-fixed",
+				"refType": "tag"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; delete_transient( '_wc_activation_redirect' ); update_option( 'woocommerce_onboarding_profile', array( 'skipped' => true, 'completed' => true ) ); update_option( 'woocommerce_default_country', 'US:CA' ); update_option( 'woocommerce_currency', 'USD' ); update_option( 'woocommerce_store_address', '123 Example Street' ); update_option( 'woocommerce_store_city', 'San Francisco' ); update_option( 'woocommerce_store_postcode', '94110' ); update_option( 'woocommerce_task_list_hidden', 'yes' ); update_option( 'woocommerce_coming_soon', 'no' ); update_option( 'shoutbox_first_shown', time() - 15 * DAY_IN_SECONDS, false );"
+		}
+	]
+}
