@@ -7,8 +7,11 @@
  * guideline it breaks, and a panel listing them all. The words and links live
  * in explain/mistakes.json.
  *
+ * In the fixed build each entry also says what the merchant sees now and
+ * links to the fix commit, and explain mode shows what changed instead.
+ *
  * Remove this folder (or define SHOUTBOX_EXPLAIN as false) and the plugin is
- * just the bad build.
+ * just the plugin.
  *
  * @package ShoutboxForWoo
  */
@@ -101,15 +104,19 @@ add_action(
 		if ( ! shoutbox_explain_can_see() ) {
 			return;
 		}
-		$count = count( shoutbox_explain_mistakes() );
+		$mistakes = shoutbox_explain_mistakes();
+		$count    = count( $mistakes );
+		$fixed    = $count && count( array_filter( array_column( $mistakes, 'now' ) ) ) === $count;
+		/* translators: %d: number of mistakes. */
+		$label = $fixed ? __( 'What changed? (%d)', 'shoutbox-for-woo' ) : __( "What's wrong? (%d)", 'shoutbox-for-woo' );
+		/* translators: %d: number of mistakes. */
+		$hint = $fixed ? __( 'Explain mode: show what changed for each of the %d mistakes', 'shoutbox-for-woo' ) : __( 'Explain mode: show the %d planted mistakes', 'shoutbox-for-woo' );
 		$bar->add_node(
 			array(
 				'id'    => 'shoutbox-explain',
-				/* translators: %d: number of planted mistakes. */
-				'title' => '<span class="ab-icon dashicons dashicons-warning" aria-hidden="true"></span><span class="ab-label">' . esc_html( sprintf( __( "What's wrong? (%d)", 'shoutbox-for-woo' ), $count ) ) . '</span>',
+				'title' => '<span class="ab-icon dashicons ' . ( $fixed ? 'dashicons-yes-alt' : 'dashicons-warning' ) . '" aria-hidden="true"></span><span class="ab-label">' . esc_html( sprintf( $label, $count ) ) . '</span>',
 				'href'  => '#shoutbox-explain',
-				/* translators: %d: number of planted mistakes. */
-				'meta'  => array( 'title' => esc_attr( sprintf( __( 'Explain mode: show the %d planted mistakes', 'shoutbox-for-woo' ), $count ) ) ),
+				'meta'  => array( 'title' => esc_attr( sprintf( $hint, $count ) ) ),
 			)
 		);
 	},

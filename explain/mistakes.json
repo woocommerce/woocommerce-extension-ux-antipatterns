@@ -3,10 +3,13 @@
 		"n": 1,
 		"title": "No WooCommerce dependency handling",
 		"short": "No WooCommerce check",
+		"fixedShort": "WooCommerce check",
 		"sees": "The plugin activates on a site without WooCommerce, and keeps running when WooCommerce is turned off later: the banner still shows and the settings still open, with no notice that anything is missing. On the Plugins screen there is no \"Requires: WooCommerce\" line and no developer name.",
+		"now": "The Plugins row says \"Requires: WooCommerce\" and names the developer. WordPress won't activate Shoutbox without WooCommerce, and won't let WooCommerce be turned off while Shoutbox is on. If WooCommerce goes away some other way, Shoutbox loads nothing and shows one notice on the Plugins screen.",
 		"why": "WordPress and WooCommerce read the plugin header to decide what to check. With no \"Requires Plugins\" header, WordPress lets the plugin run without WooCommerce. With no \"WC tested up to\" header, WooCommerce can't warn the merchant when the plugin falls behind. And a plugin that half works without WooCommerce leaves the merchant guessing why the store acts strangely.",
 		"good": "Add \"Requires Plugins: woocommerce\", \"WC requires at least\", \"WC tested up to\", \"Developer\" and \"Developer URI\" to the header. At runtime, check that WooCommerce is active before loading anything. If it isn't, load nothing and show one notice that says so.",
-		"code": "shoutbox-for-woo.php, the plugin header and the code that loads the plugin",
+		"codeBefore": "shoutbox-for-woo.php, the plugin header and the code that loads the plugin",
+		"code": "shoutbox-for-woo.php: the plugin header and the WooCommerce check",
 		"show": {
 			"admin": "plugins.php"
 		},
@@ -24,16 +27,20 @@
 				"url": "https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/fe82605da9397decfd879e15adc123e992f546c1"
 	},
 	{
 		"n": 2,
 		"title": "HPOS not declared",
 		"short": "HPOS not declared",
+		"fixedShort": "HPOS declared",
 		"sees": "Nothing, until something goes wrong. Shoutbox never says whether it works with WooCommerce's order storage (HPOS), so this screen lists it as neither compatible nor incompatible.",
+		"now": "Nothing, and that is the point. Shoutbox tells WooCommerce it works with HPOS, so WooCommerce has no warning about it here and leaves it off its list of plugins that may not be compatible.",
 		"why": "HPOS is the default order storage for new stores. WooCommerce asks every extension to declare whether it supports HPOS, so merchants can switch safely. An extension that stays silent leaves the merchant guessing. It matters most for extensions that read or write orders. Shoutbox never touches orders, so a reviewer may let this one pass, but the declaration is one line and tells merchants the truth.",
 		"good": "Test with HPOS on, then call FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true ) on the before_woocommerce_init hook.",
-		"code": "shoutbox-for-woo.php, missing on purpose",
+		"codeBefore": "shoutbox-for-woo.php, missing on purpose",
+		"code": "shoutbox-for-woo.php, on before_woocommerce_init",
 		"show": {
 			"admin": "admin.php?page=wc-settings&tab=advanced&section=features"
 		},
@@ -47,15 +54,19 @@
 				"url": "https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/recipe-book/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/b65b0ca7cfa7c50012d8a78bdf6c7edd8330855e"
 	},
 	{
 		"n": 3,
 		"title": "Top-level admin menu",
 		"short": "Top-level menu",
+		"fixedShort": "No menu of its own",
 		"sees": "A \"Shoutbox\" menu right under Dashboard, above Posts, on every admin screen.",
+		"now": "No Shoutbox menu. Its only screen is a tab in WooCommerce > Settings, so the admin menu looks the same as it did before Shoutbox was installed.",
 		"why": "Every extension that adds its own top-level menu makes the sidebar longer. A merchant with ten extensions gets ten extra menus and has to hunt for WooCommerce's own screens.",
 		"good": "Put the screen under the WooCommerce menu, or make it a tab in WooCommerce > Settings when it only holds settings.",
+		"codeBefore": "includes/admin.php",
 		"code": "includes/admin.php",
 		"show": {
 			"admin": "index.php"
@@ -66,18 +77,22 @@
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/navigation/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/b5a8979871ac1841c6bdb3cc6b776ad90fbc0d09"
 	},
 	{
 		"n": 4,
 		"title": "Settings outside the WooCommerce menu",
 		"short": "Settings outside WooCommerce",
+		"fixedShort": "Settings in WooCommerce",
 		"sees": "The settings live on a page under the plugin's own top-level \"Shoutbox\" menu, away from everything else in WooCommerce.",
+		"now": "A Shoutbox tab in WooCommerce > Settings, next to Shipping, Payments and the rest. WooCommerce draws, saves and checks the fields.",
 		"why": "Merchants look for store settings inside WooCommerce. A page under a separate menu is one more place to remember, and it splits the store's settings across the sidebar.",
 		"good": "Keep settings inside WooCommerce: a tab or section in WooCommerce > Settings, or a page of its own under the WooCommerce menu. Both are fine.",
-		"code": "includes/admin.php",
+		"codeBefore": "includes/admin.php",
+		"code": "includes/admin.php and includes/class-shoutbox-settings-page.php",
 		"show": {
-			"admin": "admin.php?page=shoutbox"
+			"admin": "admin.php?page=wc-settings&tab=shoutbox"
 		},
 		"rules": [
 			{
@@ -85,18 +100,22 @@
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/navigation/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/b5a8979871ac1841c6bdb3cc6b776ad90fbc0d09"
 	},
 	{
 		"n": 5,
 		"title": "Activation redirect and a notice that won't dismiss",
 		"short": "Redirect and nag",
+		"fixedShort": "No redirect or nag",
 		"sees": "Activating the plugin jumps to a welcome page instead of staying on Plugins. Then \"Shoutbox is almost ready!\" sits on every admin screen, with no close button, until setup is finished.",
+		"now": "Activating Shoutbox leaves you on the Plugins screen. No welcome page and no setup notice. The banner works straight away with a default message, and the Settings link on the row is there for anyone who wants to change it.",
 		"why": "The redirect pulls the merchant away from what they were doing, and gets in the way when they activate several plugins at once. A notice that can't be dismissed, on every screen, teaches merchants to ignore all notices, including the important ones.",
 		"good": "Stay on the Plugins screen and show one dismissible notice there with a link to the settings. Better still, need no setup at all.",
-		"code": "includes/onboarding.php",
+		"codeBefore": "includes/onboarding.php",
+		"code": "shoutbox-for-woo.php; includes/onboarding.php is gone",
 		"show": {
-			"admin": "admin.php?page=shoutbox-welcome"
+			"admin": "plugins.php"
 		},
 		"rules": [
 			{
@@ -104,18 +123,22 @@
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/c8160db30606919f14a4eba37f8f5f00472b7c52"
 	},
 	{
 		"n": 6,
 		"title": "Its own licensing screen and upsells",
 		"short": "Licensing and upsells",
+		"fixedShort": "No licensing or upsells",
 		"sees": "A licence screen, a licence notice that won't close, a bold \"Get Pro\" link on the Plugins screen and an \"Upgrade to Shoutbox Pro\" box on the settings page.",
+		"now": "No licence screen, no licence notice, no \"Get Pro\" link and no upgrade box. On the Marketplace, WooCommerce.com handles licences and updates, and a paid option belongs on the product page.",
 		"why": "On the Woo Marketplace, Woo handles billing, licences and updates. A second licence key confuses merchants who already paid, and adverts inside wp-admin are the self promotion the guidelines rule out.",
 		"good": "Let the Marketplace handle licences and updates. Keep upgrade information on the product page, not inside the merchant's admin.",
-		"code": "includes/licensing.php",
+		"codeBefore": "includes/licensing.php",
+		"code": "shoutbox-for-woo.php; includes/licensing.php is gone",
 		"show": {
-			"admin": "plugins.php"
+			"admin": "admin.php?page=wc-settings&tab=shoutbox"
 		},
 		"rules": [
 			{
@@ -127,18 +150,22 @@
 				"url": "https://developer.woocommerce.com/docs/woo-marketplace/monetization-expectations/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/b80f36012d7128827fdf3aaf1c10aec880f3946c"
 	},
 	{
 		"n": 7,
 		"title": "A custom settings UI",
 		"short": "Custom settings UI",
+		"fixedShort": "Standard settings UI",
 		"sees": "A settings page built from scratch: its own header, tagline and \"Core\" badge, purple panels, its own buttons and its own layout. Nothing on it looks like the rest of WordPress or WooCommerce.",
+		"now": "Standard WooCommerce settings: the usual tabs, form table, fields and Save button. Nothing new to learn, and it fits every admin colour scheme.",
 		"why": "Merchants learn WordPress and WooCommerce once. A screen that looks and behaves differently has to be learned again, and custom styles often break accessibility, the admin colour scheme or later WordPress updates. A plain-looking custom screen has the same problem as a colourful one.",
 		"good": "Build settings from the standard WordPress and WooCommerce parts: the default page header, form tables, fields and buttons.",
-		"code": "includes/branding.php, assets/admin.css, includes/admin.php",
+		"codeBefore": "includes/branding.php, assets/admin.css, includes/admin.php",
+		"code": "includes/class-shoutbox-settings-page.php; includes/branding.php and assets/admin.css are gone",
 		"show": {
-			"admin": "admin.php?page=shoutbox"
+			"admin": "admin.php?page=wc-settings&tab=shoutbox"
 		},
 		"rules": [
 			{
@@ -154,16 +181,20 @@
 				"url": "https://developer.woocommerce.com/2025/04/25/event-recap-lets-talk-about-the-woocommerce-marketplace/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/69b7c19c94da9ef19659805883df28ca7202fd7c"
 	},
 	{
 		"n": 8,
 		"title": "Broken on the block cart and checkout",
 		"short": "Breaks block checkout",
+		"fixedShort": "Works with block checkout",
 		"sees": "The banner shows on the home page and the shop, but it is missing on the Cart and Checkout pages, where a free-shipping message matters most.",
+		"now": "The banner shows at the top of every page, the Cart and Checkout blocks included. Shoutbox declares Cart and Checkout blocks compatibility, tested with the blocks on.",
 		"why": "On the cart and checkout, Shoutbox prints the banner with classic hooks (woocommerce_before_cart and woocommerce_before_checkout_form). The Cart and Checkout blocks, the default since WooCommerce 8.3, never run those hooks. Shoutbox doesn't declare that it is incompatible either, so nothing warns the merchant.",
 		"good": "Use hooks or block integrations that work in the Cart and Checkout blocks, test with the blocks on, and declare cart_checkout_blocks compatibility honestly.",
-		"code": "includes/banner.php",
+		"codeBefore": "includes/banner.php",
+		"code": "includes/banner.php and shoutbox-for-woo.php",
 		"show": {
 			"front": "cart"
 		},
@@ -173,36 +204,44 @@
 				"url": "https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/"
 			}
 		],
-		"group": "blocker"
+		"group": "blocker",
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/098e2d0b7c7b14e9d97655494cf2a892f7de10b3"
 	},
 	{
 		"n": 9,
 		"title": "A setting that does nothing",
 		"short": "Setting does nothing",
+		"fixedShort": "Close button works",
 		"group": "blocker",
 		"sees": "A \"Let shoppers close the banner\" checkbox that saves without complaint, but the banner never gets a close button, whether the box is ticked or not.",
+		"now": "Tick \"Let shoppers close the banner\" and the banner gets a close button. A shopper who closes it doesn't see it again until the message changes. Untick it and the button goes.",
 		"why": "Merchants trust what the settings screen tells them. When a control has no effect they assume the plugin is broken, or worse, that it did what it said. In real reviews this is the most common finding: a switch or option that saves but changes nothing.",
 		"good": "Read every option it saves, and test each one on a fresh store with a block theme before submitting. Remove any control that isn't built yet.",
-		"code": "includes/admin.php saves it; includes/banner.php never reads it",
+		"codeBefore": "includes/admin.php saves it; includes/banner.php never reads it",
+		"code": "includes/banner.php reads the setting; includes/class-shoutbox-settings-page.php explains it",
 		"show": {
-			"admin": "admin.php?page=shoutbox"
+			"front": "home"
 		},
 		"rules": [
 			{
 				"label": "WooCommerce UX guidelines: testing (users must be able to perform every action)",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/testing/"
 			}
-		]
+		],
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/bae243741feadc3ec003dc1001c9234d889b55ee"
 	},
 	{
 		"n": 10,
 		"title": "No Settings or Docs link on the Plugins row",
 		"short": "No Settings link",
+		"fixedShort": "Settings and Docs links",
 		"group": "blocker",
 		"sees": "On the Plugins screen the Shoutbox row offers Deactivate and \"Get Pro\", but no Settings link and no Docs link.",
+		"now": "The Shoutbox row starts with a Settings link that opens its tab in WooCommerce > Settings, and has a Docs link beside the version. No sales links.",
 		"why": "The Plugins row is where merchants look first after activating, and where they come back to change something later. Without a Settings link they hunt through the menus, and without docs they open a support ticket. Reviewers often ask for exactly these two links.",
 		"good": "Add a Settings link that opens the plugin's tab in WooCommerce > Settings, and a Docs link to its WooCommerce.com documentation. Keep sales links off the row.",
-		"code": "includes/admin.php, missing on purpose",
+		"codeBefore": "includes/admin.php, missing on purpose",
+		"code": "includes/admin.php",
 		"show": {
 			"admin": "plugins.php"
 		},
@@ -215,16 +254,20 @@
 				"label": "WooCommerce: support and documentation",
 				"url": "https://developer.woocommerce.com/docs/extensions/best-practices-extensions/support-and-documentation/"
 			}
-		]
+		],
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/2339f31fd6e14a707c0ff66ca5f49c2540bebb95"
 	},
 	{
 		"n": 11,
 		"title": "The vendor's link in what shoppers see",
 		"short": "Vendor link",
+		"fixedShort": "No vendor link",
 		"group": "blocker",
 		"sees": "Every banner on the store ends with \"Powered by Shoutbox\", linking shoppers away to the vendor's website. There is no setting to remove it.",
+		"now": "The banner shows the merchant's message and nothing else. No credit and no vendor link.",
 		"why": "The merchant paid for the plugin, and the store front is theirs. A credit link advertises the vendor to the merchant's customers and sends them off the store. Reviewers also find vendor links hidden in default text, templates and sample content that merchants may never edit.",
 		"good": "Keep everything shoppers see neutral: no credits, no vendor links, and no vendor names in default text or templates.",
+		"codeBefore": "includes/banner.php",
 		"code": "includes/banner.php",
 		"show": {
 			"front": "home"
@@ -234,19 +277,23 @@
 				"label": "WooCommerce UX guidelines: best practices (no self promotion)",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
 			}
-		]
+		],
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/3a39d69adafceb52684eeda152d29ec8403cb0f7"
 	},
 	{
 		"n": 12,
 		"title": "A rating prompt on activation",
 		"short": "Rating prompt too soon",
+		"fixedShort": "Review request waits",
 		"group": "blocker",
 		"sees": "\"Enjoying Shoutbox? Please rate us ★★★★★\" appears the moment the plugin is activated, before the merchant has saved a setting or seen the banner on their store.",
+		"now": "No rating prompt on activation. Two weeks after the banner first goes live, the Shoutbox settings tab asks once for an honest review. \"Leave a review\" and \"Dismiss\" both end it for good.",
 		"why": "A merchant who just activated a plugin has nothing to rate yet. The prompt gets in the way of setup, and asks for five stars from someone who doesn't know if the plugin works. It also adds a third notice next to the setup and licence notices.",
 		"good": "Ask for a review only after the merchant has used the plugin and something went well, such as their first banner going live. Make it easy to close, and don't ask again after a no.",
-		"code": "includes/rating.php",
+		"codeBefore": "includes/rating.php",
+		"code": "includes/rating.php, with includes/banner.php noting when the banner first shows",
 		"show": {
-			"admin": "plugins.php"
+			"admin": "admin.php?page=wc-settings&tab=shoutbox"
 		},
 		"rules": [
 			{
@@ -257,19 +304,23 @@
 				"label": "WooCommerce UX guidelines: onboarding (don't display more than one notice)",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
 			}
-		]
+		],
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/3624dd36fd551a0126b905421159c0caaa69f1b0"
 	},
 	{
 		"n": 13,
 		"title": "A guilt-trip upgrade button",
 		"short": "Guilt-trip button",
+		"fixedShort": "Plain Dismiss",
 		"group": "blocker",
 		"sees": "Under \"Upgrade to Shoutbox Pro\", the only way to close the box is a small grey link: \"No thanks, I don't want more sales\".",
+		"now": "The decline link became a plain \"Dismiss\" button. Then fix 6 removed the upgrade box altogether, so there is nothing left to decline.",
 		"why": "The link makes saying no feel like a bad business decision. It is pressure, not information, and merchants notice. They stop trusting the plugin, and they wonder what else it does to push them. It also makes the self-promotion of mistake 6 worse.",
 		"good": "Keep upgrade information off the merchant's admin screens. If an extension does mention a paid option, a plain \"Dismiss\" or \"Not now\" is the only decline wording it needs.",
-		"code": "includes/licensing.php",
+		"codeBefore": "includes/licensing.php",
+		"code": "includes/licensing.php, removed later by fix 6",
 		"show": {
-			"admin": "admin.php?page=shoutbox"
+			"admin": "admin.php?page=wc-settings&tab=shoutbox"
 		},
 		"rules": [
 			{
@@ -280,44 +331,53 @@
 				"label": "WordPress.org plugin guidelines: plugins should not hijack the admin dashboard",
 				"url": "https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/#11-plugins-should-not-hijack-the-admin-dashboard"
 			}
-		]
+		],
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/864f6f5a91e6b06aa8875e97d1aa9a5d40703c31"
 	},
 	{
 		"n": 14,
 		"title": "One plugin, three names",
 		"short": "Three names",
+		"fixedShort": "One name",
 		"group": "ux",
 		"sees": "The Plugins screen says \"Shoutbox for Woo\", the menu says \"Shoutbox\", the browser tab says \"SB Announcer\" and the settings section says \"Promo Bar Settings\".",
+		"now": "One name, \"Shoutbox\", on the Plugins screen, the settings tab and the page title. The section and fields say what they set: \"Banner\" and \"Message\".",
 		"why": "Merchants find things by name. When the menu, the settings and the plugin list disagree, they aren't sure they're in the right place, and support has to work out which product they mean. The guidelines ask for one functional name that appears everywhere in the interface.",
 		"good": "Use one product name everywhere: the plugin header, the folder and text domain, the menu or settings tab, page titles and the WooCommerce.com product page. A short form is fine when it's plainly the same name.",
-		"code": "includes/admin.php",
+		"codeBefore": "includes/admin.php",
+		"code": "shoutbox-for-woo.php and includes/class-shoutbox-settings-page.php",
 		"show": {
-			"admin": "admin.php?page=shoutbox"
+			"admin": "admin.php?page=wc-settings&tab=shoutbox"
 		},
 		"rules": [
 			{
 				"label": "WooCommerce UX guidelines: best practices (the plugin name should appear at all times in the UI)",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/best-practices/"
 			}
-		]
+		],
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/0c4a2c0bff5442b37b51acac8dcb2d868e732ae2"
 	},
 	{
 		"n": 15,
 		"title": "A setting with no guidance",
 		"short": "No guidance",
+		"fixedShort": "Clear Show on",
 		"group": "ux",
 		"sees": "A \"Show on\" box with nothing else: no description, no example and no placeholder. It only works if you type page slugs separated by commas, such as \"home, shop, cart\".",
+		"now": "A \"Where it shows\" section with a checkbox for each place: home page, shop page, product pages, cart, checkout and other pages. One line says what unticking does, and there is nothing to type wrong.",
 		"why": "Not every field needs help text, only one whose meaning or format isn't obvious. This one fails that test: a merchant can't guess a format the screen never shows. They type \"Cart page\" or a full web address, the banner quietly disappears, and they don't know why.",
 		"good": "Add a short description and an example to any field whose format or effect isn't obvious, or better, use a control that can't be filled in wrong, such as a list of pages to tick.",
-		"code": "includes/admin.php, used in includes/banner.php",
+		"codeBefore": "includes/admin.php, used in includes/banner.php",
+		"code": "includes/class-shoutbox-settings-page.php and includes/banner.php",
 		"show": {
-			"admin": "admin.php?page=shoutbox"
+			"admin": "admin.php?page=wc-settings&tab=shoutbox"
 		},
 		"rules": [
 			{
 				"label": "WooCommerce UX guidelines: onboarding (show helpful empty states, give context)",
 				"url": "https://developer.woocommerce.com/docs/extensions/ux-guidelines-extensions/onboarding/"
 			}
-		]
+		],
+		"commit": "https://github.com/woocommerce/woocommerce-extension-ux-antipatterns/commit/8d81f418f297ed2dbec7e31fc4b255c245c3480b"
 	}
 ]

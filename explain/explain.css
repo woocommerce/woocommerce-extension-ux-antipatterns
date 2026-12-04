@@ -1,13 +1,25 @@
-/* Explain mode. A teacher's red pen, kept apart from the plugin's own styles. */
+/* Explain mode. A teacher's red pen, kept apart from the plugin's own styles.
+   The fixed build marks its fixes in green. */
 
 :root {
-	--sbx-red: #d63638;
-	--sbx-red-dark: #b32d2e;
+	--sbx-accent: #d63638;
+	--sbx-accent-dark: #b32d2e;
 	--sbx-ink: #1e1e1e;
 	--sbx-muted: #50575e;
 	--sbx-paper: #fff;
 	--sbx-line: #dcdcde;
 	--sbx-tint: #fcf0f1;
+}
+
+html.sbx-fixed-build {
+	--sbx-accent: #008a20;
+	--sbx-accent-dark: #005c12;
+	--sbx-tint: #edfaef;
+}
+
+.sbx-panel-now {
+	display: block;
+	color: var(--sbx-muted);
 }
 
 .sbx-off .sbx-badge:not(.sbx-panel .sbx-badge),
@@ -25,7 +37,7 @@
 	margin: 0 6px;
 	padding: 2px 8px 2px 2px;
 	border-radius: 999px;
-	background: var(--sbx-red);
+	background: var(--sbx-accent);
 	color: #fff;
 	font: 600 12px/18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	vertical-align: middle;
@@ -38,7 +50,7 @@
 }
 
 .sbx-badge:hover {
-	background: var(--sbx-red-dark);
+	background: var(--sbx-accent-dark);
 }
 
 .sbx-badge:focus-visible {
@@ -54,7 +66,7 @@
 	height: 18px;
 	border-radius: 50%;
 	background: #fff;
-	color: var(--sbx-red);
+	color: var(--sbx-accent);
 	font-weight: 700;
 }
 
@@ -100,7 +112,7 @@
 .sbx-badge.sbx-current .sbx-badge-num,
 .sbx-panel .sbx-badge .sbx-badge-num {
 	background: #fff;
-	color: var(--sbx-red);
+	color: var(--sbx-accent);
 }
 
 /* Focus: while one mistake is open, the others step back. */
@@ -137,7 +149,7 @@
 	gap: 8px;
 	margin: 12px 0;
 	padding: 10px 12px;
-	border: 2px dashed var(--sbx-red);
+	border: 2px dashed var(--sbx-accent);
 	border-radius: 6px;
 	background: var(--sbx-tint);
 	color: var(--sbx-ink);
@@ -166,7 +178,7 @@
 	box-sizing: border-box;
 	padding: 16px 18px;
 	border: 1px solid var(--sbx-line);
-	border-top: 4px solid var(--sbx-red);
+	border-top: 4px solid var(--sbx-accent);
 	border-radius: 6px;
 	background: var(--sbx-paper);
 	color: var(--sbx-ink);
@@ -194,7 +206,7 @@
 }
 
 .sbx-pop-kicker {
-	color: var(--sbx-red);
+	color: var(--sbx-accent);
 	font-size: 12px;
 	font-weight: 700;
 	text-transform: uppercase;
@@ -316,7 +328,7 @@
 	overflow: auto;
 	box-sizing: border-box;
 	padding: 16px 18px;
-	border-left: 4px solid var(--sbx-red);
+	border-left: 4px solid var(--sbx-accent);
 	background: var(--sbx-paper);
 	color: var(--sbx-ink);
 	box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
@@ -385,7 +397,7 @@
 }
 
 #wp-admin-bar-shoutbox-explain > .ab-item {
-	background: var(--sbx-red) !important;
+	background: var(--sbx-accent) !important;
 	color: #fff !important;
 }
 
@@ -396,7 +408,7 @@
 
 /* The thing being explained, while its pop-up is open. */
 .sbx-lit {
-	outline: 3px dashed var(--sbx-red) !important;
+	outline: 3px dashed var(--sbx-accent) !important;
 	outline-offset: 3px;
 	border-radius: 2px;
 }

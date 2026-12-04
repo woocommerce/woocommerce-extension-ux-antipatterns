@@ -2,6 +2,11 @@
  * Explain mode: badges beside each planted mistake, a pop-up for each one,
  * and a panel that lists them all. Not part of the mistakes.
  *
+ * In the fixed build every entry in explain/mistakes.json also says what the
+ * merchant sees now and links to the fix commit, and explain mode turns into
+ * a "what changed" view: green numbers on each fix, the before and the now
+ * side by side.
+ *
  * Every string is set with textContent, and every link comes from
  * explain/mistakes.json, so nothing here writes raw HTML.
  */
@@ -15,6 +20,10 @@
 
 	var mistakes = data.mistakes;
 	var ctx = data.context || {};
+	var fixedBuild = mistakes.every( function ( m ) {
+		return !! m.now;
+	} );
+	var word = fixedBuild ? 'Fix' : 'Mistake';
 	var byN = {};
 	mistakes.forEach( function ( m ) {
 		byN[ m.n ] = m;
@@ -65,7 +74,7 @@
 		var b = el( 'button', 'sbx-badge' );
 		b.type = 'button';
 		b.dataset.sbx = n;
-		b.setAttribute( 'aria-label', 'Mistake ' + n + ': ' + m.title + '. Explain.' );
+		b.setAttribute( 'aria-label', word + ' ' + n + ': ' + ( fixedBuild ? m.fixedShort + '. What changed.' : m.title + '. Explain.' ) );
 		b.appendChild( el( 'span', 'sbx-badge-num', String( n ) ) );
 		if ( label ) {
 			b.appendChild( el( 'span', 'sbx-badge-label', label ) );
@@ -97,7 +106,7 @@
 			var target = closest ? found.closest( closest ) : found;
 			var spot = target && inside ? target.querySelector( inside ) : target;
 			if ( spot && ! spot.querySelector( ':scope > .sbx-badge[data-sbx="' + n + '"]' ) ) {
-				var b = badge( n, byN[ n ].short );
+				var b = badge( n, fixedBuild ? byN[ n ].fixedShort : byN[ n ].short );
 				b.sbxTarget = target;
 				place( spot, b, where );
 			}
@@ -168,6 +177,58 @@
 
 		// 9: the setting that does nothing.
 		mark( 9, '.sb-admin input[name="shoutbox_dismissible"]', 'append', 'tr', 'th' );
+	}
+
+	function markFirst( n, selector, where ) {
+		var found = document.querySelector( selector );
+		if ( found && ! found.querySelector( ':scope > .sbx-badge[data-sbx="' + n + '"]' ) ) {
+			var b = badge( n, byN[ n ].fixedShort );
+			b.sbxTarget = found;
+			place( found, b, where );
+		}
+	}
+
+	// The fixed build: mark where each fix shows. Fixes that removed something
+	// get a boxed note where it used to be.
+	function markFixedAdmin() {
+		var params = new URLSearchParams( window.location.search );
+		var screen = ctx.screen || '';
+		var row = 'tr[data-plugin$="/shoutbox-for-woo.php"]';
+		var shoutboxTab = screen === 'woocommerce_page_wc-settings' && params.get( 'tab' ) === 'shoutbox';
+
+		mark( 1, row + ' .requires', 'append' );
+		mark( 10, row + ' .row-actions', 'append' );
+		if ( screen === 'plugins' ) {
+			callout( 5, 'Activating Shoutbox leaves you here: no redirect, no welcome page, no setup notice.', document.querySelector( '#wpbody-content .wrap' ) );
+		}
+
+		if ( screen === 'woocommerce_page_wc-settings' && params.get( 'tab' ) === 'advanced' && params.get( 'section' ) === 'features' ) {
+			callout( 2, 'Shoutbox declares that it works with HPOS, so WooCommerce has no warning about it on this screen.', document.querySelector( '#wpbody-content .wrap' ) || document.getElementById( 'wpbody-content' ) );
+		}
+
+		mark( 3, '#toplevel_page_woocommerce > a .wp-menu-name', 'append' );
+		mark( 4, 'a.nav-tab[href*="tab=shoutbox"]', 'append' );
+
+		if ( shoutboxTab ) {
+			markFirst( 14, '#mainform h2', 'append' );
+			mark( 9, '#shoutbox_dismissible', 'append', 'tr', 'th' );
+			mark( 15, '#shoutbox_show_on_home', 'append', 'tr', 'th' );
+			mark( 7, '#mainform p.submit .woocommerce-save-button', 'after' );
+			var submit = document.querySelector( '#mainform p.submit' );
+			if ( document.querySelector( '.shoutbox-review-request' ) ) {
+				mark( 12, '.shoutbox-review-request a.button-primary', 'prepend', 'p' );
+			} else {
+				callout( 12, 'No rating prompt yet. The review request waits until the banner has been live for two weeks, then appears on this tab once.', submit, 'before' );
+			}
+			callout( 6, 'No upgrade box, licence notice or "Get Pro" link under the settings.', submit, 'before' );
+			callout( 13, 'The guilt-trip decline link became a plain "Dismiss" first; then fix 6 removed the whole box.', submit, 'before' );
+		}
+	}
+
+	function markFixedFront() {
+		mark( 8, '.shoutbox-banner', 'append' );
+		mark( 11, '.shoutbox-banner', 'append' );
+		mark( 9, '.shoutbox-close', 'before' );
 	}
 
 	function markFront() {
@@ -271,7 +332,7 @@
 		popover.textContent = '';
 
 		var head = el( 'div', 'sbx-pop-head' );
-		head.appendChild( el( 'span', 'sbx-pop-kicker', 'Mistake ' + n + ' of ' + mistakes.length + ( m.group === 'blocker' ? ' · blocker' : ' · plugin UX' ) ) );
+		head.appendChild( el( 'span', 'sbx-pop-kicker', word + ' ' + n + ' of ' + mistakes.length + ( m.group === 'blocker' ? ' · blocker' : ' · plugin UX' ) ) );
 		var close = el( 'button', 'sbx-pop-close', '×' );
 		close.type = 'button';
 		close.setAttribute( 'aria-label', 'Close' );
@@ -288,14 +349,24 @@
 		popover.appendChild( title );
 
 		var body = el( 'div', 'sbx-pop-body' );
-		section( body, 'What the merchant sees', m.sees );
-		section( body, 'Why it is a problem', m.why );
-		section( body, 'What a good extension does', m.good );
-
-		if ( ! m.rules.length ) {
-			section( body, 'The rule it breaks', 'No public guideline page covers this yet. Marketplace reviewers flag it as review practice.' );
+		if ( fixedBuild ) {
+			section( body, 'Before', m.sees );
+			section( body, 'Now', m.now );
+			section( body, 'Why it matters', m.why );
 		} else {
-			body.appendChild( el( 'h3', 'sbx-pop-h', m.rules.length > 1 ? 'The rules it breaks' : 'The rule it breaks' ) );
+			section( body, 'What the merchant sees', m.sees );
+			section( body, 'Why it is a problem', m.why );
+			section( body, 'What a good extension does', m.good );
+		}
+
+		var ruleHeading = fixedBuild ? 'The guideline' : 'The rule it breaks';
+		if ( m.rules.length > 1 ) {
+			ruleHeading = fixedBuild ? 'The guidelines' : 'The rules it breaks';
+		}
+		if ( ! m.rules.length ) {
+			section( body, ruleHeading, 'No public guideline page covers this yet. Marketplace reviewers flag it as review practice.' );
+		} else {
+			body.appendChild( el( 'h3', 'sbx-pop-h', ruleHeading ) );
 		}
 		var list = el( 'ul', 'sbx-pop-rules' );
 		m.rules.forEach( function ( r ) {
@@ -312,6 +383,16 @@
 			body.appendChild( list );
 		}
 		body.appendChild( el( 'p', 'sbx-pop-code', 'In the code: ' + m.code ) );
+		if ( fixedBuild && m.commit ) {
+			var commit = el( 'p', 'sbx-pop-code' );
+			var ca = el( 'a', '', 'See the fix commit' );
+			ca.href = safeUrl( m.commit );
+			ca.target = '_blank';
+			ca.rel = 'noopener';
+			ca.appendChild( el( 'span', 'screen-reader-text', ' (opens in a new tab)' ) );
+			commit.appendChild( ca );
+			body.appendChild( commit );
+		}
 		popover.appendChild( body );
 
 		var foot = el( 'div', 'sbx-pop-foot' );
@@ -321,7 +402,7 @@
 		prev.addEventListener( 'click', function () {
 			go( n - 1 );
 		} );
-		var next = el( 'button', 'button button-primary', 'Next mistake' );
+		var next = el( 'button', 'button button-primary', fixedBuild ? 'Next fix' : 'Next mistake' );
 		next.type = 'button';
 		next.disabled = n >= mistakes.length;
 		next.addEventListener( 'click', function () {
@@ -516,7 +597,7 @@
 		panel.hidden = true;
 
 		var head = el( 'div', 'sbx-panel-head' );
-		head.appendChild( el( 'h2', 'sbx-panel-title', 'What is wrong with Shoutbox' ) );
+		head.appendChild( el( 'h2', 'sbx-panel-title', fixedBuild ? 'What changed in Shoutbox' : 'What is wrong with Shoutbox' ) );
 		var close = el( 'button', 'sbx-pop-close', '×' );
 		close.type = 'button';
 		close.setAttribute( 'aria-label', 'Close' );
@@ -529,7 +610,9 @@
 		var blockers = mistakes.filter( function ( m ) {
 			return m.group === 'blocker';
 		} ).length;
-		panel.appendChild( el( 'p', 'sbx-panel-intro', 'This plugin makes ' + mistakes.length + ' mistakes on purpose: ' + blockers + ' that stop a Woo Marketplace review, and ' + ( mistakes.length - blockers ) + ' plugin UX problems reviewers flag too. Red numbers mark each one on the page. Click a number to see why it is a problem and which guideline it breaks.' ) );
+		panel.appendChild( el( 'p', 'sbx-panel-intro', fixedBuild ?
+			'This is the fixed build. Each of the ' + mistakes.length + ' mistakes in the bad build is fixed in its own commit: ' + blockers + ' that stopped a Woo Marketplace review, and ' + ( mistakes.length - blockers ) + ' plugin UX problems. Green numbers mark where each fix shows. Click a number to see what changed and why.' :
+			'This plugin makes ' + mistakes.length + ' mistakes on purpose: ' + blockers + ' that stop a Woo Marketplace review, and ' + ( mistakes.length - blockers ) + ' plugin UX problems reviewers flag too. Red numbers mark each one on the page. Click a number to see why it is a problem and which guideline it breaks.' ) );
 
 		var toggleWrap = el( 'label', 'sbx-panel-toggle' );
 		var toggle = el( 'input' );
@@ -539,7 +622,7 @@
 			setBadges( toggle.checked );
 		} );
 		toggleWrap.appendChild( toggle );
-		toggleWrap.appendChild( document.createTextNode( ' Show the red numbers on the page' ) );
+		toggleWrap.appendChild( document.createTextNode( fixedBuild ? ' Show the green numbers on the page' : ' Show the red numbers on the page' ) );
 		panel.appendChild( toggleWrap );
 
 		var list = el( 'ol', 'sbx-panel-list' );
@@ -547,7 +630,11 @@
 		mistakes.forEach( function ( m ) {
 			if ( m.group !== lastGroup ) {
 				lastGroup = m.group;
-				list.appendChild( el( 'li', 'sbx-panel-group', m.group === 'blocker' ? 'Blockers: these stop approval' : 'Plugin UX: reviewers flag these too' ) );
+				if ( fixedBuild ) {
+					list.appendChild( el( 'li', 'sbx-panel-group', m.group === 'blocker' ? 'Blockers: fixed, so they no longer stop approval' : 'Plugin UX: fixed too' ) );
+				} else {
+					list.appendChild( el( 'li', 'sbx-panel-group', m.group === 'blocker' ? 'Blockers: these stop approval' : 'Plugin UX: reviewers flag these too' ) );
+				}
 			}
 			var li = el( 'li', 'sbx-panel-item' );
 			var b = badge( m.n );
@@ -557,6 +644,9 @@
 			li.appendChild( b );
 			var text = el( 'div', 'sbx-panel-text' );
 			text.appendChild( el( 'strong', '', m.title ) );
+			if ( fixedBuild ) {
+				text.appendChild( el( 'span', 'sbx-panel-now', m.fixedShort ) );
+			}
 			var actions = el( 'div', 'sbx-panel-actions' );
 			var explain = el( 'button', 'button-link', 'Explain' );
 			explain.type = 'button';
@@ -576,7 +666,9 @@
 		} );
 		panel.appendChild( list );
 
-		panel.appendChild( el( 'p', 'sbx-panel-note', 'Explain mode is a teaching layer, not one of the mistakes. It lives in the explain/ folder.' ) );
+		panel.appendChild( el( 'p', 'sbx-panel-note', fixedBuild ?
+			'Explain mode is a teaching layer, not part of the plugin. It lives in the explain/ folder. To see the mistakes themselves, open the bad build, tagged v1.2.0-bad.' :
+			'Explain mode is a teaching layer, not one of the mistakes. It lives in the explain/ folder.' ) );
 		document.body.appendChild( panel );
 	}
 
@@ -595,10 +687,11 @@
 
 	function start() {
 		setBadges( badgesOn() );
+		document.documentElement.classList.toggle( 'sbx-fixed-build', fixedBuild );
 		if ( ctx.area === 'front' ) {
-			markFront();
+			( fixedBuild ? markFixedFront : markFront )();
 		} else {
-			markAdmin();
+			( fixedBuild ? markFixedAdmin : markAdmin )();
 		}
 
 		var barLink = document.querySelector( '#wp-admin-bar-shoutbox-explain > a' );
